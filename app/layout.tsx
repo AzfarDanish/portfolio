@@ -4,6 +4,8 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+
 export const metadata: Metadata = {
   title: "Azfar Danish - Portfolio",
   description: "Personal portfolio of Azfar Danish, a multidisciplinary creative professional",
@@ -25,7 +27,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`} suppressHydrationWarning>
       <body>
