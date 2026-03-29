@@ -1,30 +1,53 @@
-# Azfar Danish portfolio
+# Azfar — Portfolio
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+A minimalist, technical portfolio built with Next.js 14 App Router, TypeScript, and Tailwind CSS.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/azfar-danishs-projects/v0-azfar-danish-portfolio)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/rXY7iF3qxBU)
+## Stack
 
-## Overview
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Fonts**: JetBrains Mono + DM Sans (Google Fonts)
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+## Project Structure
 
-## Deployment
+```
+azfar-portfolio/
+├── app/
+│   ├── globals.css       # Global styles, font imports, CSS variables
+│   ├── layout.tsx        # Root layout with metadata
+│   └── page.tsx          # Main page — assembles all sections
+├── components/
+│   ├── Navbar.tsx        # Fixed nav with scroll-aware active state
+│   ├── Hero.tsx          # Hero with typewriter role animation
+│   ├── About.tsx         # Bio + stat grid
+│   ├── Skills.tsx        # Skills by category
+│   ├── Projects.tsx      # Project cards with stack tags
+│   ├── Awards.tsx        # Awards table with result badges
+│   └── Footer.tsx        # Footer with links
+├── lib/
+│   └── data.ts           # All portfolio content — edit this file
+├── tailwind.config.ts
+├── tsconfig.json
+├── next.config.js
+└── package.json
+```
 
-Your project is live at:
+## Getting Started
 
-**[https://vercel.com/azfar-danishs-projects/v0-azfar-danish-portfolio](https://vercel.com/azfar-danishs-projects/v0-azfar-danish-portfolio)**
+```bash
+npm install
+npm run dev
+```
 
-## Build your app
+Open [http://localhost:3000](http://localhost:3000).
 
-Continue building your app on:
+## Customisation
 
-**[https://v0.dev/chat/projects/rXY7iF3qxBU](https://v0.dev/chat/projects/rXY7iF3qxBU)**
+All content lives in `lib/data.ts`. Update:
+- `profile` — name, bio, links
+- `skills` — categories and items
+- `projects` — project cards
+- `awards` — award entries
 
-## How It Works
-
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Colours are defined as CSS variables in `app/globals.css` and mirrored in `tailwind.config.ts`.
