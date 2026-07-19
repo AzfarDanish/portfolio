@@ -67,15 +67,92 @@ export const projects: {
     year: "2024",
   },
   {
-    slug: "guardiantrace",
-    name: "GuardianTrace",
-    description:
-      "An AI-powered missing persons detection system designed for Malaysia's public transit network.",
+    slug: "mycampus",
+    name: "MyCampus",
+    description: "Integrated mobile platform for MARA campus communities.",
     longDescription:
-      "GuardianTrace proposes an end-to-end AI detection pipeline anchored at KL Sentral and Rapid KL, leveraging computer vision and face recognition to assist in locating missing persons. The system is designed with Malaysian PDPA 2010 compliance and Southeast Asian deployment constraints in mind, targeting real operational integration rather than a demo prototype.",
-    stack: ["Python", "Computer Vision", "Face Recognition", "Node.js", "PostgreSQL"],
-    status: "Proposal / Research",
+      "MyCampus is a React Native + Expo mobile app that solves four common campus problems: Lost & Found item management, Classroom Booking, Leave Request submission, and a Digital Bulletin Board for announcements. Built with Supabase (PostgreSQL) as the backend, it serves MARA students, lecturers, and administrators with role-based dashboards and real-time notifications.",
+    stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript"],
+    status: "Active — v1.0.0",
+    year: "2026",
+    github: "https://github.com/AzfarDanish/MyMARA-Campus.git",
+  },
+  {
+    slug: "post-drive",
+    name: "Post Drive",
+    description: "AI-powered content creation for Threads.",
+    longDescription:
+      "Post Drive is a web app for businesses and creators who want a consistent, authentic presence on Threads without spending hours writing. Describe your business, pick a tone, and let AI generate on-brand posts. Edit the output, attach images or video, preview Open Graph link cards, and publish directly to Threads via the Meta Graph API — all in one click. Built with Next.js, Supabase Auth, and OpenAI GPT-4o-mini.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI", "Supabase", "Meta Graph API"],
+    status: "Active",
+    year: "2026",
+    github: "https://github.com/AzfarDanish/post-drive.git",
+  },
+  {
+    slug: "notakpmb",
+    name: "NotaKPMB",
+    description: "Academic archive for browsing and reading study materials.",
+    longDescription:
+      "NotaKPMB is an academic archive that organizes study materials — notes, exercises, and past exams — by semester and subject. Features include breadcrumb navigation, sequential document browsing within subjects, and a responsive two-column grid layout. Built with Next.js 16, TypeScript, and Tailwind CSS.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    status: "Active",
     year: "2025",
+  },
+  {
+    slug: "stemsync",
+    name: "STEMSync",
+    description: "Streamlining STEM event and resource management for universities.",
+    longDescription:
+      "STEMSync is a full-stack web application for managing university laboratory and equipment resources. Students can browse a catalog of labs and equipment, book available time slots via an interactive week-view calendar with conflict detection, and manage their reservations. Administrators have a dedicated dashboard for managing resources, viewing analytics with interactive charts, and overseeing all bookings. Features role-based access control and real-time updates via Supabase Realtime.",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "ApexCharts"],
+    status: "Active",
+    year: "2025",
+    github: "https://github.com/azfardns/STEMSync.git",
+  },
+  {
+    slug: "ilmie",
+    name: "Ilmie",
+    description: "Discover and manage Islamic lectures and events across Malaysia.",
+    longDescription:
+      "Ilmie (from ilmu, 'knowledge' in Malay) is a full-stack web application for discovering and managing Islamic lectures and events across Malaysia. Event organisers can create events with rich-text descriptions via TipTap, image uploads to Vercel Blob, and location search via Nominatim geocoding. The public can browse, search by keyword or location, and register for events. Features include bilingual support (English/Bahasa Malaysia), a featured event carousel, and role-based access for users, organisers, and admins.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Vercel Blob", "TipTap"],
+    status: "Active",
+    year: "2025",
+    github: "https://github.com/azfardns/ilmie.git",
+  },
+  {
+    slug: "image2color",
+    name: "image2color",
+    description: "Precision color extraction tool for designers and developers.",
+    longDescription:
+      "image2color.com is a browser-based color extraction tool that extracts precise color values (HEX, RGB, HSL, CMYK, HSV, OKLCH) from images using a pixel-level eyedropper with 16x magnifier. Generate 11-step lighting variations (Tailwind-style 50–950), export palettes in 8 formats (Tailwind CSS v4, v3 JSON, CSS custom properties, SCSS, Figma tokens, JSON, list, CSV), and input images via upload, URL, clipboard paste, or screen capture. All processing happens locally in the browser — zero data leaves your device.",
+    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Radix UI"],
+    status: "Active",
+    year: "2025",
+    link: "https://image2color.com",
+    github: "https://github.com/azfardns/image2color.git",
+  },
+  {
+    slug: "sari",
+    name: "Sari",
+    description: "AI-powered calorie tracking by just typing what you ate.",
+    longDescription:
+      "Sari is a React Native (Expo) mobile app that reimagines calorie tracking. Instead of searching databases or scanning barcodes, simply type the name of a food and Sari uses AI to automatically look up calorie counts via the Tavily Search API. Features include multi-food breakdown, cited sources for every number, daily goal tracking, real-time calculation animations, and an animated bottom sheet for detailed nutritional information.",
+    stack: ["React Native", "Expo", "TypeScript", "Tavily API"],
+    status: "In Development",
+    year: "2025",
+    github: "https://github.com/azfardns/Sari.git",
+  },
+  {
+    slug: "jumpa",
+    name: "Jumpa",
+    description: "AI-powered lost and found community matcher.",
+    longDescription:
+      "Jumpa (from the Malay word meaning 'to meet/find') is a Next.js web application that uses AI to reconnect people with their lost items. Report what you've lost using a 6-step guided wizard or log found items with photos, and let GPT-4o-mini intelligently match them across 5 dimensions (category, location, time, appearance, unique details). Features AI-powered ownership verification with security questions, in-app chat, and an interactive map for location selection.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase", "OpenAI"],
+    status: "Hackathon Project",
+    year: "2024",
+    github: "https://github.com/azfardns/ai-lost-found-community-matcher.git",
   },
 ];
 

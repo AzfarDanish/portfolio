@@ -53,25 +53,47 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Fade up animation classes */
+/* ── Terminal prompt / output ──────────────────────────────── */
+.terminal-prompt::before {
+  content: "$ ";
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-output::before {
+  content: "> ";
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Fade up animation classes ─────────────────────────────── */
 .animate-fade-up {
   animation: fadeUp 0.6s ease forwards;
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+/* ── Slide up (like terminal line print) ───────────────────── */
+.animate-slide-up {
+  animation: slideUp 0.4s ease forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Staggered delay helpers ───────────────────────────────── */
 .delay-100 { animation-delay: 0.1s; }
 .delay-200 { animation-delay: 0.2s; }
 .delay-300 { animation-delay: 0.3s; }
 .delay-400 { animation-delay: 0.4s; }
 .delay-500 { animation-delay: 0.5s; }
 .delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+.delay-1000 { animation-delay: 1s; }

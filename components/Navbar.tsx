@@ -17,7 +17,6 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 24);
-
       const sections = navLinks.map((l) => l.href.replace("#", ""));
       for (const id of sections.reverse()) {
         const el = document.getElementById(id);
@@ -27,7 +26,6 @@ export default function Navbar() {
         }
       }
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -36,40 +34,57 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#f7f6f2]/90 backdrop-blur-md border-b border-[#e2e2e2]"
+          ? "bg-[#f7f6f2]/90 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      <nav className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          className="font-mono text-sm font-medium tracking-tight text-ink hover:text-accent transition-colors"
-        >
-          azfar<span className="text-accent animate-blink">_</span>
-        </a>
+      <div className="max-w-5xl mx-auto px-6">
+        {/* First row: terminal bar */}
+        <div className="flex items-center gap-3 h-10 border-b border-[#e2e2e2] text-mono text-xs">
+          <a
+            href="#"
+            className="font-mono text-sm font-medium tracking-tight text-ink hover:text-accent transition-colors shrink-0"
+          >
+            azfar<span className="text-accent animate-blink">_</span>
+          </a>
+          <span className="font-mono text-[10px] text-muted hidden sm:inline">
+            ~/portfolio
+          </span>
+          <span className="font-mono text-[10px] text-muted hidden sm:inline">
+            main
+          </span>
+          <span className="font-mono text-[10px] text-muted ml-auto hidden sm:inline">
+            $
+          </span>
+          <span className="w-2 h-4 bg-accent/70 animate-blink hidden sm:inline-block" />
+        </div>
 
-        {/* Links */}
-        <ul className="flex items-center gap-6">
+        {/* Second row: slash-path navigation */}
+        <nav className="h-10 flex items-center gap-5 overflow-x-auto no-scrollbar">
           {navLinks.map((link) => {
             const id = link.href.replace("#", "");
             return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`font-mono text-xs tracking-wide transition-colors ${
-                    active === id
-                      ? "text-accent"
-                      : "text-muted hover:text-ink"
-                  }`}
-                >
-                  {link.label}
-                </a>
-              </li>
+              <a
+                key={link.href}
+                href={link.href}
+                className={`font-mono text-xs tracking-wide whitespace-nowrap transition-colors ${
+                  active === id
+                    ? "text-accent"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                /{link.label.toLowerCase()}
+              </a>
             );
           })}
-        </ul>
-      </nav>
+          <span className="font-mono text-[10px] text-muted ml-auto hidden md:inline">
+            ← scroll navigation
+          </span>
+        </nav>
+
+        {/* Bottom hairline border when scrolled */}
+        <div className={`h-px bg-[#e2e2e2] transition-opacity ${scrolled ? "opacity-100" : "opacity-0"}`} />
+      </div>
     </header>
   );
 }

@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Azfar — CS Undergraduate & Builder",
   description:
-    "Computer Science undergraduate based in Malaysia. Building PeekText, GuardianTrace, and real software beyond academic contexts.",
+    "Computer Science undergraduate based in Malaysia. Building real software beyond academic contexts.",
   openGraph: {
     title: "Azfar — CS Undergraduate & Builder",
     description:

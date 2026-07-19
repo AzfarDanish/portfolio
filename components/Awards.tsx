@@ -1,10 +1,10 @@
 import { awards } from "@/lib/data";
 
-const medalColor: Record<string, string> = {
-  "Gold & Silver Medal": "text-amber-500",
-  "Johan (1st Place)": "text-accent",
-  "Top 5": "text-ink",
-  Participation: "text-muted",
+const badgeColors: Record<string, string> = {
+  "Gold & Silver Medal": "text-amber-600 bg-amber-50 border-amber-200",
+  "Johan (1st Place)": "text-accent bg-blue-50 border-blue-200",
+  "Top 5": "text-ink bg-[#efefef] border-[#c0c0c0]",
+  Participation: "text-muted bg-[#f0efeb] border-[#e2e2e2]",
 };
 
 export default function Awards() {
@@ -13,45 +13,36 @@ export default function Awards() {
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
-          005 / Awards
+          $ cat ~/achievements.log
         </span>
         <div className="h-px flex-1 bg-[#e2e2e2]" />
       </div>
 
-      <h2 className="text-4xl md:text-5xl font-sans font-light leading-tight text-ink mb-14">
-        Recognition<span className="text-accent">.</span>
-      </h2>
+      <div className="font-mono text-xs text-muted mb-6">
+        {`> ${awards.length} records found`}
+      </div>
 
-      <div className="space-y-0">
+      <div className="space-y-0 border-t border-[#e2e2e2]">
         {awards.map((award, i) => (
           <div
             key={i}
-            className={`grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 py-7 border-t border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-2 -mx-2 ${
-              i === awards.length - 1 ? "border-b" : ""
-            }`}
+            className="grid grid-cols-[auto_1fr_auto] gap-4 py-5 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-4 -mx-4 md:px-6 md:-mx-6"
           >
-            {/* Left */}
-            <div>
-              <div className="flex items-start gap-3 mb-2">
-                <span className="font-mono text-xs text-muted mt-0.5 shrink-0">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="font-sans text-ink font-light text-base leading-snug mb-1">
-                    {award.title}
-                  </p>
-                  <p className="font-mono text-xs text-muted">
-                    {award.event} &nbsp;·&nbsp; {award.year}
-                  </p>
-                </div>
-              </div>
+            {/* Date column */}
+            <div className="font-mono text-[11px] text-muted pt-0.5 w-16 shrink-0">
+              {award.year}
+            </div>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 ml-7 mt-3">
+            {/* Title and event */}
+            <div className="min-w-0">
+              <p className="font-mono text-sm text-ink leading-snug mb-1 truncate">
+                {award.title}
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5">
                 {award.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-mono text-[10px] text-muted bg-[#efefef] px-2 py-0.5"
+                    className="font-mono text-[9px] text-muted bg-[#efefef] px-1.5 py-0.5"
                   >
                     {tag}
                   </span>
@@ -59,14 +50,14 @@ export default function Awards() {
               </div>
             </div>
 
-            {/* Right: result badge */}
-            <div className="flex items-center md:justify-end ml-7 md:ml-0">
+            {/* Result badge */}
+            <div className="flex items-start justify-end">
               <span
-                className={`font-mono text-xs font-medium tracking-wide ${
-                  medalColor[award.result] ?? "text-muted"
+                className={`font-mono text-[10px] font-medium px-2 py-0.5 border whitespace-nowrap ${
+                  badgeColors[award.result] ?? "text-muted bg-[#f0efeb] border-[#e2e2e2]"
                 }`}
               >
-                {award.result}
+                [{award.result.toUpperCase()}]
               </span>
             </div>
           </div>

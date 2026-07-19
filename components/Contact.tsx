@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { profile } from "@/lib/data";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -29,7 +30,6 @@ export default function Contact() {
   const [serverMsg, setServerMsg] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
-  // ── Client-side validation ──────────────────────────────────────────────────
   function validate(): boolean {
     const next: typeof errors = {};
     if (!form.name.trim() || form.name.trim().length < 2)
@@ -46,12 +46,9 @@ export default function Contact() {
     return Object.keys(next).length === 0;
   }
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    // Clear field error on change
     if (errors[name as keyof FormState]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -95,7 +92,7 @@ export default function Contact() {
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
-          006 / Contact
+          $ mail --to {profile.links.email.replace("mailto:", "")}
         </span>
         <div className="h-px flex-1 bg-[#e2e2e2]" />
       </div>
@@ -104,11 +101,10 @@ export default function Contact() {
         {/* Left: copy */}
         <div>
           <h2 className="text-4xl md:text-5xl font-sans font-light leading-tight text-ink mb-6">
-            Get in touch<span className="text-accent">.</span>
+            $ echo &quot;hello&quot; &gt; /dev/mail
           </h2>
-          <p className="text-muted font-light leading-relaxed mb-8">
-            Have a project in mind, a collaboration idea, or just want to say
-            hello? Send me a message and I&apos;ll get back to you.
+          <p className="font-mono text-sm text-muted leading-relaxed mb-8">
+            <span className="text-muted">$ </span>Have a project, collaboration, or just want to say hello?
           </p>
 
           <div className="space-y-4">
@@ -130,7 +126,7 @@ export default function Contact() {
                 <span className="font-mono text-[10px] text-muted tracking-widest uppercase">
                   {item.label}
                 </span>
-                <span className="font-mono text-sm text-ink">{item.value}</span>
+                <span className="font-mono text-sm text-ink">&gt; {item.value}</span>
               </div>
             ))}
           </div>
@@ -139,18 +135,18 @@ export default function Contact() {
         {/* Right: form */}
         <div>
           {status === "success" ? (
-            <div className="border border-[#e2e2e2] p-10 flex flex-col items-start gap-4">
+            <div className="border border-[#e2e2e2] p-8 flex flex-col items-start gap-4">
               <div className="font-mono text-xs text-accent tracking-widest uppercase">
-                Message sent
+                ✓ Message sent (200 OK)
               </div>
-              <p className="font-sans font-light text-ink text-lg leading-snug">
-                Thanks for reaching out. I&apos;ll get back to you soon.
+              <p className="font-mono text-sm text-ink leading-snug">
+                &gt; Thanks for reaching out. I&apos;ll get back to you soon.
               </p>
               <button
                 onClick={() => setStatus("idle")}
-                className="font-mono text-xs text-muted hover:text-accent transition-colors mt-2 underline underline-offset-4"
+                className="font-mono text-xs text-muted hover:text-accent transition-colors mt-2"
               >
-                Send another message
+                $ mail --compose-new
               </button>
             </div>
           ) : (
@@ -158,9 +154,9 @@ export default function Contact() {
               ref={formRef}
               onSubmit={handleSubmit}
               noValidate
-              className="space-y-5"
+              className="space-y-4"
             >
-              {/* Honeypot — hidden from real users */}
+              {/* Honeypot */}
               <input
                 type="text"
                 name="website"
@@ -172,10 +168,10 @@ export default function Contact() {
                 style={{ display: "none" }}
               />
 
-              {/* Name + Email row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Field
-                  label="Name"
+              {/* Terminal-style form fields with flags */}
+              <div className="space-y-0 border border-[#e2e2e2] divide-y divide-[#e2e2e2]">
+                <FieldWithFlag
+                  flag="--name"
                   name="name"
                   type="text"
                   value={form.name}
@@ -184,8 +180,8 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Azfar"
                 />
-                <Field
-                  label="Email"
+                <FieldWithFlag
+                  flag="--email"
                   name="email"
                   type="email"
                   value={form.email}
@@ -194,60 +190,53 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="you@example.com"
                 />
-              </div>
-
-              {/* Subject */}
-              <Field
-                label="Subject"
-                name="subject"
-                type="text"
-                value={form.subject}
-                error={errors.subject}
-                disabled={isLoading}
-                onChange={handleChange}
-                placeholder="What's this about?"
-              />
-
-              {/* Message */}
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[10px] text-muted tracking-widest uppercase">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
+                <FieldWithFlag
+                  flag="--subject"
+                  name="subject"
+                  type="text"
+                  value={form.subject}
+                  error={errors.subject}
                   disabled={isLoading}
-                  rows={6}
-                  placeholder="Tell me about your project, idea, or question..."
-                  className={`w-full bg-transparent border px-4 py-3 font-mono text-sm text-ink placeholder:text-[#c0c0c0] resize-none outline-none transition-colors focus:border-ink disabled:opacity-50 ${
-                    errors.message
-                      ? "border-red-400"
-                      : "border-[#e2e2e2] hover:border-[#c0c0c0]"
-                  }`}
+                  onChange={handleChange}
+                  placeholder="What's this about?"
                 />
-                <div className="flex justify-between items-center">
-                  {errors.message ? (
-                    <p className="font-mono text-[10px] text-red-500">
-                      {errors.message}
-                    </p>
-                  ) : (
-                    <span />
-                  )}
-                  <span
-                    className={`font-mono text-[10px] ${
-                      charsLeft < 200 ? "text-red-400" : "text-muted"
+                <div className="flex flex-col">
+                  <div className="flex items-center border-b border-[#e2e2e2] px-4 py-1.5">
+                    <span className="font-mono text-[11px] text-muted tracking-wide uppercase shrink-0 mr-4">
+                      --message
+                    </span>
+                    <span className="font-mono text-[10px] text-muted">
+                      {isLoading ? "sending..." : ""}
+                    </span>
+                  </div>
+                  <textarea
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    disabled={isLoading}
+                    rows={6}
+                    placeholder="Tell me about your project, idea, or question..."
+                    className={`w-full bg-transparent px-4 py-3 font-mono text-sm text-ink placeholder:text-[#c0c0c0] resize-none outline-none disabled:opacity-50 ${
+                      errors.message ? "border-red-400" : ""
                     }`}
-                  >
-                    {charsLeft.toLocaleString()} left
-                  </span>
+                  />
+                  <div className="flex justify-between items-center px-4 pb-2">
+                    {errors.message ? (
+                      <p className="font-mono text-[10px] text-red-500">✗ {errors.message}</p>
+                    ) : (
+                      <span />
+                    )}
+                    <span className={`font-mono text-[10px] ${charsLeft < 200 ? "text-red-400" : "text-muted"}`}>
+                      {charsLeft.toLocaleString()} chars remaining
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Server error */}
               {status === "error" && serverMsg && (
                 <p className="font-mono text-xs text-red-500 border border-red-200 bg-red-50 px-4 py-3">
-                  {serverMsg}
+                  ✗ Error: {serverMsg}
                 </p>
               )}
 
@@ -260,19 +249,13 @@ export default function Contact() {
                 {isLoading ? (
                   <>
                     <Spinner />
-                    Sending...
+                    Sending message...
                   </>
                 ) : (
                   <>
-                    Send Message
+                    $ mail --send
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                      <path
-                        d="M2 6h8M7 3l3 3-3 3"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
+                      <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </>
                 )}
@@ -287,8 +270,8 @@ export default function Contact() {
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
 
-interface FieldProps {
-  label: string;
+interface FieldWithFlagProps {
+  flag: string;
   name: string;
   type: string;
   value: string;
@@ -298,8 +281,8 @@ interface FieldProps {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-function Field({
-  label,
+function FieldWithFlag({
+  flag,
   name,
   type,
   value,
@@ -307,32 +290,27 @@ function Field({
   disabled,
   placeholder,
   onChange,
-}: FieldProps) {
+}: FieldWithFlagProps) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label
-        htmlFor={name}
-        className="font-mono text-[10px] text-muted tracking-widest uppercase"
-      >
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        value={value}
-        onChange={onChange}
-        disabled={disabled}
-        placeholder={placeholder}
-        autoComplete={type === "email" ? "email" : "off"}
-        className={`w-full bg-transparent border px-4 py-3 font-mono text-sm text-ink placeholder:text-[#c0c0c0] outline-none transition-colors focus:border-ink disabled:opacity-50 ${
-          error
-            ? "border-red-400"
-            : "border-[#e2e2e2] hover:border-[#c0c0c0]"
-        }`}
-      />
+    <div className="flex flex-col">
+      <div className="flex items-center border-b border-[#e2e2e2]">
+        <span className="font-mono text-[11px] text-muted tracking-wide uppercase px-4 py-1.5 shrink-0 border-r border-[#e2e2e2] min-w-[80px]">
+          {flag}
+        </span>
+        <input
+          id={name}
+          name={name}
+          type={type}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          placeholder={placeholder}
+          autoComplete={type === "email" ? "email" : "off"}
+          className="w-full bg-transparent px-4 py-2.5 font-mono text-sm text-ink placeholder:text-[#c0c0c0] outline-none disabled:opacity-50"
+        />
+      </div>
       {error && (
-        <p className="font-mono text-[10px] text-red-500">{error}</p>
+        <p className="font-mono text-[10px] text-red-500 px-4 pb-1">✗ {error}</p>
       )}
     </div>
   );
@@ -340,27 +318,9 @@ function Field({
 
 function Spinner() {
   return (
-    <svg
-      className="animate-spin"
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-    >
-      <circle
-        cx="6"
-        cy="6"
-        r="5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeOpacity="0.3"
-      />
-      <path
-        d="M11 6a5 5 0 0 0-5-5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
+    <svg className="animate-spin" width="12" height="12" viewBox="0 0 12 12" fill="none">
+      <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.3" />
+      <path d="M11 6a5 5 0 0 0-5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
