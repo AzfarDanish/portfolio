@@ -106,13 +106,15 @@ export default function Hero() {
       </div>
 
       {/* CTA row */}
-      <div className={`flex flex-wrap items-center gap-4 ${step >= 5 ? "animate-slide-up delay-300" : "opacity-0"}`}>
-        <div className="font-mono text-xs text-muted mr-2">$ ./portfolio --help</div>
+      <div className={`flex flex-col md:flex-row md:items-center gap-3 md:gap-4 ${step >= 5 ? "animate-slide-up delay-300" : "opacity-0"}`}>
+        <div className="font-mono text-xs text-muted md:mr-2">$ ./portfolio --help</div>
         <a
-          href="#projects"
-          className="inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 font-mono text-xs tracking-wide hover:bg-accent transition-colors duration-200"
+          href={`https://wa.me/${profile.links.whatsapp.startsWith("0") ? "60" + profile.links.whatsapp.slice(1) : profile.links.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 bg-ink text-paper px-5 py-2.5 font-mono text-xs tracking-wide hover:bg-accent transition-colors duration-200"
         >
-          --view-projects
+          --invite-workshop
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -121,7 +123,7 @@ export default function Hero() {
           href={profile.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 border border-[#e2e2e2] text-ink px-5 py-2.5 font-mono text-xs tracking-wide hover:border-ink transition-colors duration-200"
+          className="flex items-center justify-center gap-2 border border-[#e2e2e2] text-ink px-5 py-2.5 font-mono text-xs tracking-wide hover:border-ink transition-colors duration-200"
         >
           --github-profile
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">

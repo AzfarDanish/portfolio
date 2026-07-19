@@ -21,7 +21,7 @@ export default function Workshops() {
   const waLink = `https://wa.me/${waNumber.startsWith("0") ? "60" + waNumber.slice(1) : waNumber}`;
 
   return (
-    <section id="workshops" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
+    <section id="workshops" className="py-20 md:py-28 px-6 max-w-5xl mx-auto overflow-x-hidden">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -38,10 +38,10 @@ export default function Workshops() {
         {workshops.map((session, i) => (
           <div
             key={i}
-            className="flex flex-col md:flex-row gap-4 md:gap-8 py-6 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-4 -mx-4 md:px-6 md:-mx-6"
+            className="flex flex-col md:flex-row gap-4 md:gap-8 py-6 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors md:px-6 md:-mx-6"
           >
             {/* Poster */}
-            <div className="-mx-4 md:mx-0 w-[calc(100%+2rem)] md:w-auto md:shrink-0 flex justify-center md:justify-start md:self-start">
+            <div className="relative left-1/2 -ml-[50vw] w-screen md:static md:ml-0 md:w-auto md:min-w-72 md:shrink-0 flex justify-center md:justify-start md:self-start">
               {session.poster && (
                 <button
                   onClick={() => setLightbox(session.poster!)}
@@ -50,12 +50,12 @@ export default function Workshops() {
                   <Image
                     src={session.poster}
                     alt={`${session.title} poster`}
-                    width={400}
-                    height={500}
+                    width={800}
+                    height={1000}
                     className="block w-full h-auto"
-                    sizes="(max-width: 768px) 100vw, 256px"
+                    sizes="(max-width: 768px) 100vw, 800px"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover/poster:bg-black/10 transition-colors flex items-center justify-center">
+                  <div className="absolute inset-0 group-hover/poster:bg-black/10 transition-colors flex items-center justify-center">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="opacity-0 group-hover/poster:opacity-100 transition-opacity text-white drop-shadow-sm">
                       <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>

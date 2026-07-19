@@ -9,7 +9,7 @@ export const profile = {
     "I don't wait for a team, a grant, or the right moment. I ship.",
   ],
   links: {
-    github: "https://github.com/azfardns",
+    github: "https://github.com/AzfarDanish",
     email: "mailto:azfardns@gmail.com",
     whatsapp: "01161136300",
   },
