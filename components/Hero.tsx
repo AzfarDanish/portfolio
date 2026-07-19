@@ -142,7 +142,7 @@ export default function Hero() {
             <path d="M5 2v6M2 7l3 3 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
-        <span className="font-mono text-[10px] text-muted/50">TERMINAL v1.0</span>
+        <span className="font-mono text-[0.625rem] text-muted/50">TERMINAL v1.0</span>
       </div>
     </section>
   );

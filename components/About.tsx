@@ -6,7 +6,7 @@ const PHOTO_SRC = "/photo.png";
 
 export default function About() {
   return (
-    <section id="about" className="py-28 px-6 max-w-5xl mx-auto">
+    <section id="about" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -15,7 +15,7 @@ export default function About() {
         <div className="h-px flex-1 bg-[#e2e2e2]" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
         {/* Left: photo + terminal bio */}
         <div>
           {/* Photo with terminal frame */}
@@ -37,7 +37,7 @@ export default function About() {
                   <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.2" />
                   <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
                 </svg>
-                <span className="font-mono text-[9px] text-[#c0c0c0] tracking-widest uppercase text-center px-4 leading-loose">
+                <span className="font-mono text-[0.5625rem] text-[#c0c0c0] tracking-widest uppercase text-center px-4 leading-loose">
                   Add photo.jpg<br />to /public
                 </span>
               </div>
@@ -63,14 +63,14 @@ export default function About() {
               { label: "OS", value: `${profile.location}` },
               { label: "Shell", value: "zsh" },
               { label: "Projects Shipped", value: "9" },
-              { label: "Awards", value: "6" },
+              { label: "Awards", value: "7" },
               { label: "Focus", value: "web + mobile + AI" },
             ].map((stat) => (
               <div
                 key={stat.label}
                 className="px-5 py-3 flex items-center justify-between hover:bg-[#f0efeb] transition-colors"
               >
-                <span className="font-mono text-[11px] text-muted tracking-wide uppercase">
+                <span className="font-mono text-[0.6875rem] text-muted tracking-wide uppercase">
                   {stat.label}
                 </span>
                 <span className="font-mono text-sm text-ink font-medium">
@@ -79,7 +79,7 @@ export default function About() {
               </div>
             ))}
             <div className="px-5 py-3 flex items-center justify-between hover:bg-[#f0efeb] transition-colors">
-              <span className="font-mono text-[11px] text-muted tracking-wide uppercase">Contact</span>
+              <span className="font-mono text-[0.6875rem] text-muted tracking-wide uppercase">Contact</span>
               <a
                 href={profile.links.email}
                 className="font-mono text-sm text-accent hover:text-ink transition-colors"

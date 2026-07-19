@@ -88,7 +88,7 @@ export default function Contact() {
   const isLoading = status === "loading";
 
   return (
-    <section id="contact" className="py-28 px-6 max-w-5xl mx-auto">
+    <section id="contact" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -123,7 +123,7 @@ export default function Contact() {
               },
             ].map((item) => (
               <div key={item.label} className="flex flex-col gap-0.5">
-                <span className="font-mono text-[10px] text-muted tracking-widest uppercase">
+                <span className="font-mono text-[0.625rem] text-muted tracking-widest uppercase">
                   {item.label}
                 </span>
                 <span className="font-mono text-sm text-ink">&gt; {item.value}</span>
@@ -202,10 +202,10 @@ export default function Contact() {
                 />
                 <div className="flex flex-col">
                   <div className="flex items-center border-b border-[#e2e2e2] px-4 py-1.5">
-                    <span className="font-mono text-[11px] text-muted tracking-wide uppercase shrink-0 mr-4">
+                    <span className="font-mono text-[0.6875rem] text-muted tracking-wide uppercase shrink-0 mr-4">
                       --message
                     </span>
-                    <span className="font-mono text-[10px] text-muted">
+                    <span className="font-mono text-[0.625rem] text-muted">
                       {isLoading ? "sending..." : ""}
                     </span>
                   </div>
@@ -222,11 +222,11 @@ export default function Contact() {
                   />
                   <div className="flex justify-between items-center px-4 pb-2">
                     {errors.message ? (
-                      <p className="font-mono text-[10px] text-red-500">✗ {errors.message}</p>
+                      <p className="font-mono text-[0.625rem] text-red-500">✗ {errors.message}</p>
                     ) : (
                       <span />
                     )}
-                    <span className={`font-mono text-[10px] ${charsLeft < 200 ? "text-red-400" : "text-muted"}`}>
+                    <span className={`font-mono text-[0.625rem] ${charsLeft < 200 ? "text-red-400" : "text-muted"}`}>
                       {charsLeft.toLocaleString()} chars remaining
                     </span>
                   </div>
@@ -294,7 +294,7 @@ function FieldWithFlag({
   return (
     <div className="flex flex-col">
       <div className="flex items-center border-b border-[#e2e2e2]">
-        <span className="font-mono text-[11px] text-muted tracking-wide uppercase px-4 py-1.5 shrink-0 border-r border-[#e2e2e2] min-w-[80px]">
+        <span className="font-mono text-[0.6875rem] text-muted tracking-wide uppercase px-3 md:px-4 py-1.5 shrink-0 border-r border-[#e2e2e2] min-w-[60px] md:min-w-[80px]">
           {flag}
         </span>
         <input
@@ -310,7 +310,7 @@ function FieldWithFlag({
         />
       </div>
       {error && (
-        <p className="font-mono text-[10px] text-red-500 px-4 pb-1">✗ {error}</p>
+        <p className="font-mono text-[0.625rem] text-red-500 px-4 pb-1">✗ {error}</p>
       )}
     </div>
   );

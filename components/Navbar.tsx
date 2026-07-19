@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Awards", href: "#awards" },
+  { label: "Workshops", href: "#workshops" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -47,13 +48,13 @@ export default function Navbar() {
           >
             azfar<span className="text-accent animate-blink">_</span>
           </a>
-          <span className="font-mono text-[10px] text-muted hidden sm:inline">
+          <span className="font-mono text-[0.625rem] text-muted hidden sm:inline">
             ~/portfolio
           </span>
-          <span className="font-mono text-[10px] text-muted hidden sm:inline">
+          <span className="font-mono text-[0.625rem] text-muted hidden sm:inline">
             main
           </span>
-          <span className="font-mono text-[10px] text-muted ml-auto hidden sm:inline">
+          <span className="font-mono text-[0.625rem] text-muted ml-auto hidden sm:inline">
             $
           </span>
           <span className="w-2 h-4 bg-accent/70 animate-blink hidden sm:inline-block" />
@@ -77,7 +78,7 @@ export default function Navbar() {
               </a>
             );
           })}
-          <span className="font-mono text-[10px] text-muted ml-auto hidden md:inline">
+          <span className="font-mono text-[0.625rem] text-muted ml-auto hidden md:inline">
             ← scroll navigation
           </span>
         </nav>

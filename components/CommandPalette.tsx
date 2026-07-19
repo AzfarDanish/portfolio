@@ -133,7 +133,7 @@ export default function CommandPalette() {
                 }`}
               >
                 <span
-                  className={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${
+                  className={`font-mono text-[0.625rem] uppercase tracking-wider shrink-0 ${
                     entry.type === "nav" ? "text-accent" : "text-muted"
                   }`}
                 >
@@ -153,9 +153,9 @@ export default function CommandPalette() {
 
         {/* Footer hint */}
         <div className="border-t border-[#e2e2e2] px-4 py-2 flex items-center gap-4">
-          <span className="font-mono text-[10px] text-muted">↑↓ navigate</span>
-          <span className="font-mono text-[10px] text-muted">↵ open</span>
-          <span className="font-mono text-[10px] text-muted">esc close</span>
+          <span className="font-mono text-[0.625rem] text-muted">↑↓ navigate</span>
+          <span className="font-mono text-[0.625rem] text-muted">↵ open</span>
+          <span className="font-mono text-[0.625rem] text-muted">esc close</span>
         </div>
       </div>
     </div>

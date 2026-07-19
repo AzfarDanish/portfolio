@@ -2,7 +2,7 @@ import { skills } from "@/lib/data";
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 px-6 max-w-5xl mx-auto">
+    <section id="skills" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -19,11 +19,11 @@ export default function Skills() {
         {skills.map((group, i) => (
           <div
             key={group.category}
-            className={`grid grid-cols-[160px_1fr] md:grid-cols-[220px_1fr] gap-8 py-5 border-t border-[#e2e2e2] ${
+            className={`grid grid-cols-1 md:grid-cols-[220px_1fr] gap-1 md:gap-8 py-5 border-t border-[#e2e2e2] ${
               i === skills.length - 1 ? "border-b" : ""
             }`}
           >
-            <div className="font-mono text-[11px] text-muted tracking-wide pt-0.5">
+            <div className="font-mono text-[0.6875rem] text-muted tracking-wide pt-0.5 mb-2 md:mb-0">
               {group.category}
             </div>
             <div className="flex flex-wrap gap-2">

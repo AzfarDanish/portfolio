@@ -65,7 +65,7 @@ export default function TerminalBoot({ onComplete }: { onComplete: () => void })
     <div className="fixed inset-0 z-[100] bg-paper flex items-center justify-center cursor-pointer" onClick={finish}>
       <div className="max-w-sm w-full px-6 select-none">
         {/* ASCII box top */}
-        <pre className="font-mono text-[10px] text-muted leading-tight mb-6 hidden sm:block">
+        <pre className="font-mono text-[0.625rem] text-muted leading-tight mb-6 hidden sm:block">
 {`╔══════════════════════════════════════╗
 ║      Azfar's Shipyard v1.0          ║
 ║  ─────────────────────────────────  ║`}
@@ -103,12 +103,12 @@ export default function TerminalBoot({ onComplete }: { onComplete: () => void })
         </div>
 
         {/* Hint */}
-        <div className="font-mono text-[10px] text-muted/50 animate-pulse-slow">
+        <div className="font-mono text-[0.625rem] text-muted/50 animate-pulse-slow">
           Press any key to skip
         </div>
 
         {/* ASCII box bottom */}
-        <pre className="font-mono text-[10px] text-muted leading-tight mt-6 hidden sm:block">
+        <pre className="font-mono text-[0.625rem] text-muted leading-tight mt-6 hidden sm:block">
 {`╚══════════════════════════════════════╝`}
         </pre>
       </div>

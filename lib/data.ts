@@ -11,6 +11,7 @@ export const profile = {
   links: {
     github: "https://github.com/azfardns",
     email: "mailto:azfardns@gmail.com",
+    whatsapp: "01161136300",
   },
 };
 
@@ -21,15 +22,19 @@ export const skills: { category: string; items: string[] }[] = [
   },
   {
     category: "Frontend",
-    items: ["Next.js", "React", "React Native", "Tailwind CSS"],
+    items: ["Next.js", "React", "Tailwind CSS"],
+  },
+  {
+    category: "Mobile",
+    items: ["React Native", "Expo"],
   },
   {
     category: "Backend",
-    items: ["Node.js", "PostgreSQL", "Supabase", "Vercel"],
+    items: ["Node.js", "PostgreSQL", "Supabase"],
   },
   {
     category: "Tools",
-    items: ["Xcode", "Git", "Figma", "VS Code"],
+    items: ["Xcode", "Git", "Figma", "VS Code", "Vercel"],
   },
   {
     category: "3D Modelling",
@@ -37,12 +42,12 @@ export const skills: { category: string; items: string[] }[] = [
   },
   {
     category: "Productivity",
-    items: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Notion"]
+    items: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Notion"],
   },
   {
-    category: "Others",
-    items: ["Arduino", "3D Printing", "Ultimaker Cura"]
-  }
+    category: "Hardware",
+    items: ["Arduino", "3D Printing", "Ultimaker Cura"],
+  },
 ];
 
 export const projects: {
@@ -153,6 +158,25 @@ export const projects: {
     status: "Hackathon Project",
     year: "2024",
     github: "https://github.com/azfardns/ai-lost-found-community-matcher.git",
+  },
+];
+
+export const workshops: {
+  title: string;
+  event: string;
+  date: string;
+  description: string;
+  poster?: string;
+  slides?: string;
+  recording?: string;
+}[] = [
+  {
+    title: "Bina Website Guna AI",
+    event: "",
+    date: "11 May 2026",
+    description:
+      "A webinar on building websites using AI tools, targeted at beginners and students.",
+    poster: "/images/webinar_1.png",
   },
 ];
 

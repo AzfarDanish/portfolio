@@ -2,7 +2,7 @@ import { projects } from "@/lib/data";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-28 px-6 max-w-5xl mx-auto">
+    <section id="projects" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -17,7 +17,7 @@ export default function Projects() {
 
       <div className="space-y-0">
         {/* Header row */}
-        <div className="hidden md:flex items-center gap-4 px-8 py-3 border-t border-b border-[#e2e2e2] font-mono text-[10px] text-muted tracking-wider uppercase">
+        <div className="hidden md:flex items-center gap-4 px-8 py-3 border-t border-b border-[#e2e2e2] font-mono text-[0.625rem] text-muted tracking-wider uppercase">
           <span className="w-20">Permissions</span>
           <span className="w-10">Year</span>
           <span className="flex-1">Name</span>
@@ -32,10 +32,10 @@ export default function Projects() {
           >
             {/* Desktop: ls -la row */}
             <div className="hidden md:flex items-center gap-4">
-              <span className="w-20 font-mono text-[11px] text-muted">
+              <span className="w-20 font-mono text-[0.6875rem] text-muted">
                 drwxr-xr-x
               </span>
-              <span className="w-10 font-mono text-[11px] text-muted">
+              <span className="w-10 font-mono text-[0.6875rem] text-muted">
                 {project.year}
               </span>
               <div className="flex-1 flex items-center gap-3">
@@ -56,10 +56,10 @@ export default function Projects() {
                   </a>
                 )}
               </div>
-              <span className="w-20 font-mono text-[11px] text-muted">
+              <span className="w-20 font-mono text-[0.6875rem] text-muted">
                 {project.year === "2026" ? "v1.0.0" : "v0.1.0"}
               </span>
-              <span className={`w-24 text-right font-mono text-[11px] ${
+              <span className={`w-24 text-right font-mono text-[0.6875rem] ${
                 project.status.includes("Active") ? "text-green-700" :
                 project.status === "Hackathon Project" ? "text-amber-600" :
                 "text-muted"
@@ -87,7 +87,7 @@ export default function Projects() {
                       </a>
                     )}
                   </div>
-                  <span className="font-mono text-[10px] text-muted">{project.year} · {project.status}</span>
+                  <span className="font-mono text-[0.625rem] text-muted">{project.year} · {project.status}</span>
                 </div>
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function Projects() {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono text-[10px] text-muted border border-[#e2e2e2] px-2 py-0.5"
+                    className="font-mono text-[0.625rem] text-muted border border-[#e2e2e2] px-2 py-0.5"
                   >
                     {tech}
                   </span>

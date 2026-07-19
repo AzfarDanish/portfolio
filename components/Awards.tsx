@@ -9,7 +9,7 @@ const badgeColors: Record<string, string> = {
 
 export default function Awards() {
   return (
-    <section id="awards" className="py-28 px-6 max-w-5xl mx-auto">
+    <section id="awards" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -26,23 +26,23 @@ export default function Awards() {
         {awards.map((award, i) => (
           <div
             key={i}
-            className="grid grid-cols-[auto_1fr_auto] gap-4 py-5 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-4 -mx-4 md:px-6 md:-mx-6"
+            className="flex flex-col md:grid md:grid-cols-[auto_1fr_auto] gap-1 md:gap-4 py-5 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-4 -mx-4 md:px-6 md:-mx-6"
           >
             {/* Date column */}
-            <div className="font-mono text-[11px] text-muted pt-0.5 w-16 shrink-0">
+            <div className="font-mono text-[0.6875rem] text-muted md:pt-0.5 md:w-16 shrink-0">
               {award.year}
             </div>
 
             {/* Title and event */}
             <div className="min-w-0">
-              <p className="font-mono text-sm text-ink leading-snug mb-1 truncate">
+              <p className="font-mono text-sm text-ink leading-snug mb-1">
                 {award.title}
               </p>
               <div className="flex flex-wrap items-center gap-1.5">
                 {award.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-mono text-[9px] text-muted bg-[#efefef] px-1.5 py-0.5"
+                    className="font-mono text-[0.5625rem] text-muted bg-[#efefef] px-1.5 py-0.5"
                   >
                     {tag}
                   </span>
@@ -51,9 +51,9 @@ export default function Awards() {
             </div>
 
             {/* Result badge */}
-            <div className="flex items-start justify-end">
+            <div className="flex items-start md:justify-end">
               <span
-                className={`font-mono text-[10px] font-medium px-2 py-0.5 border whitespace-nowrap ${
+                className={`font-mono text-[0.625rem] font-medium px-2 py-0.5 border whitespace-nowrap ${
                   badgeColors[award.result] ?? "text-muted bg-[#f0efeb] border-[#e2e2e2]"
                 }`}
               >
