@@ -128,12 +128,14 @@ export default function Designs() {
                 </div>
               )}
               <Document file={design.file} loading={null} error={null}>
-                <Page
-                  pageNumber={1}
-                  width={400}
-                  onRenderSuccess={() => onThumbRender(i)}
-                  className={`group-hover:scale-[1.02] transition-transform duration-300${!renderedThumbs.has(i) ? ' invisible' : ''}`}
-                />
+                <div className="mix-blend-multiply">
+                  <Page
+                    pageNumber={1}
+                    width={400}
+                    onRenderSuccess={() => onThumbRender(i)}
+                    className={`group-hover:scale-[1.02] transition-transform duration-300${!renderedThumbs.has(i) ? ' invisible' : ''}`}
+                  />
+                </div>
               </Document>
             </div>
             <div className="p-4 border-t border-[#e2e2e2]">
@@ -191,14 +193,16 @@ export default function Designs() {
                     const pageNum = i + 1;
                     const isLoading = !renderedPages.has(pageNum);
                     return (
-                      <div key={i} className="mb-4 shadow-lg relative" style={{ minHeight: isLoading ? 200 : undefined }}>
-                        <Page
-                          pageNumber={pageNum}
-                          width={contentWidth}
-                          onRenderSuccess={() => onPageRenderSuccess(pageNum)}
-                        />
+                      <div key={i} className="mb-4 shadow-lg relative bg-[#f0efeb]" style={{ minHeight: isLoading ? 200 : undefined }}>
+                        <div className="mix-blend-multiply">
+                          <Page
+                            pageNumber={pageNum}
+                            width={contentWidth}
+                            onRenderSuccess={() => onPageRenderSuccess(pageNum)}
+                          />
+                        </div>
                         {isLoading && (
-                          <div className="absolute inset-0 font-mono text-sm text-muted/70 flex items-start justify-center pt-4">
+                          <div className="absolute inset-0 bg-[#f0efeb] font-mono text-sm text-black/50 flex items-start justify-center pt-4">
                             $ page {pageNum}
                             <span className="animate-blink">_</span>
                           </div>
