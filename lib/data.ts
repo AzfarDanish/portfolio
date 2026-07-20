@@ -185,48 +185,53 @@ export const awards: {
   event: string;
   year: string;
   result: string;
-  tags: string[];
 }[] = [
   {
     title: "IOT Automation of Water Control for Aquariums, Fish Ponds, Aquaculture & Agro-Industries",
-    event: "Youth Invention and Innovation Fest 2022",
+    event: "YOUTH INVENTION AND INNOVATION FEST 2022",
     year: "2022",
     result: "Gold & Silver Medal",
-    tags: ["IoT", "Hardware", "Innovation"],
   },
   {
     title: "STEMSync — Web App Building Competition",
-    event: "MMU STEM FUN CARNIVAL 2025",
+    event: "WEB APP BUILDING COMPETITION DURING THE MMU STEM FUN CARNIVAL 2025",
     year: "2025",
     result: "Top 5",
-    tags: ["Web", "Competition"],
   },
   {
     title: "Jumpa — Lost and Found Item System",
     event: "AI Hackathon",
     year: "2024",
     result: "Participation",
-    tags: ["AI", "Hackathon"],
   },
   {
     title: "3D SketchUp Competition",
-    event: "Pertandingan 3D SKETCHUP Peringkat Negeri Melaka",
+    event: "PERTANDINGAN 3D SKETCHUP PERINGKAT NEGERI MELAKA, 2023",
     year: "2022",
     result: "Johan (1st Place)",
-    tags: ["Design", "3D"],
   },
   {
     title: "Bridge Building Competition",
     event: "Peringkat Negeri Melaka",
     year: "2022",
     result: "Participation",
-    tags: ["Engineering"],
   },
   {
     title: "Honey Pump",
-    event: "Young Innovations Challenge 2023",
+    event: "YOUNG INNOVATORS CHALLENGE 2023",
     year: "2023",
     result: "Participation",
-    tags: ["Innovation", "Hardware"],
+  },
+];
+
+export const designs: {
+  title: string;
+  description: string;
+  file: string;
+}[] = [
+  {
+    title: "Design 1",
+    description: "Figma website design",
+    file: "/design/design_1.pdf",
   },
 ];

@@ -10,7 +10,7 @@ A terminal-themed portfolio built with Next.js 16, React 19, TypeScript, and Tai
 | **About** | `$ cat ~/about` — photo, bio paragraphs, and `$ neofetch` system info table |
 | **Skills** | `$ skills --list --all` — categorized skill tags in a responsive grid |
 | **Projects** | `$ ls -la ~/shipped/` — terminal `ls -la` rows with permissions/year/name/version/status columns |
-| **Awards** | `$ cat ~/achievements.log` — achievement records with color-coded result badges |
+| **Awards** | `$ cat ~/achievements.log` — achievement records with result status |
 | **Workshops** | `$ cat ~/workshops.log` — past speaking engagements with poster thumbnail and Invite Me CTA |
 | **Contact** | `$ mail --to` — terminal flag-style form with `--name`, `--email`, `--subject`, `--message` fields |
 

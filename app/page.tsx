@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import Designs from "@/components/Designs";
 import Awards from "@/components/Awards";
 import Workshops from "@/components/Workshops";
 import Contact from "@/components/Contact";
@@ -18,6 +19,7 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
+        <Designs />
         <Awards />
         <Workshops />
         <Contact />
