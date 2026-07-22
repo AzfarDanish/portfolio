@@ -15,40 +15,40 @@ export default function Home() {
     <main className="min-h-screen">
       <Hero />
 
-      <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="fade" />
-        <About />
-      </div>
+      {/* Hero → About */}
+      <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="wave" height={100} />
+      <About />
 
-      <div className="relative">
-        <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="line" />
-        <Services />
-      </div>
+      {/* About → Services */}
+      <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="curve" height={80} />
+      <Services />
 
-      <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="fade" />
+      {/* Services → Skills */}
+      <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="arrow" height={80} />
       <Skills />
 
-      <div className="relative">
-        <SectionDivider prevBg="#1e293b" nextBg="#ffffff" type="line" />
-        <Projects />
-      </div>
+      {/* Skills → Projects */}
+      <SectionDivider prevBg="#1e293b" nextBg="#ffffff" type="mountains" height={90} />
+      <Projects />
 
-      <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="fade" />
-        <Testimonials />
-      </div>
+      {/* Projects → Testimonials */}
+      <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="bubble" height={70} />
+      <Testimonials />
 
-      <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="fade" />
+      {/* Testimonials → Awards */}
+      <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="skew" height={70} />
       <Awards />
 
-      <SectionDivider prevBg="#f8fafc" nextBg="#ffffff" type="fade" />
+      {/* Awards → Workshops — skipped (secondary sections) */}
+
       <Workshops />
 
-      <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="line" />
-        <Contact />
-      </div>
+      {/* Workshops → Contact — above contact, below "I also teach" */}
+      <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="steps" height={90} />
+      <Contact />
 
+      {/* Contact → Footer */}
+      <SectionDivider prevBg="#0f172a" nextBg="#000000" type="angle" height={100} />
       <Footer />
     </main>
   );
