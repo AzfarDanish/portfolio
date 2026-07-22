@@ -24,7 +24,6 @@ body {
 section, footer {
   content-visibility: auto;
   contain-intrinsic-size: 800px;
-  contain: style layout paint;
 }
 
 /* ── Scroll reveal — NO will-change, NO translate transforms ── */
