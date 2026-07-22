@@ -16,15 +16,15 @@ export default function Home() {
       <Hero />
 
       {/* Hero → About */}
-      <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="wave" height={100} />
+      <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="organic-wave" />
       <About />
 
       {/* About → Services */}
-      <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="curve" height={80} />
+      <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="organic-wave-up" />
       <Services />
 
       {/* Services → Skills */}
-      <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="arrow" height={80} />
+      <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="organic-angle" />
       <Skills />
 
       {/* Skills → Projects */}
@@ -32,11 +32,11 @@ export default function Home() {
       <Projects />
 
       {/* Projects → Testimonials */}
-      <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="bubble" height={70} />
+      <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="organic-layered-invert" />
       <Testimonials />
 
       {/* Testimonials → Awards */}
-      <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="skew" height={70} />
+      <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="organic-layered" />
       <Awards />
 
       {/* Awards → Workshops — skipped (secondary sections) */}
@@ -48,7 +48,7 @@ export default function Home() {
       <Contact />
 
       {/* Contact → Footer */}
-      <SectionDivider prevBg="#0f172a" nextBg="#000000" type="angle" height={100} />
+      <SectionDivider prevBg="#0f172a" nextBg="#000000" type="organic-arch" />
       <Footer />
     </main>
   );
