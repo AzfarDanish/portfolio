@@ -63,10 +63,25 @@ section, footer {
   grid-auto-flow: dense;
 }
 
+/* Mobile: every tile spans exactly 1 column */
+.project-tiles > * {
+  grid-column: span 1;
+  opacity: 0;
+  animation: tile-fade-in 0.4s ease forwards;
+  animation-delay: calc(var(--tile-index) * 0.03s);
+}
+
+@keyframes tile-fade-in {
+  to { opacity: 1; }
+}
+
 @media (min-width: 768px) {
   .project-tiles {
     grid-template-columns: repeat(4, 1fr);
     grid-auto-rows: 300px;
+  }
+  .project-tiles > * {
+    grid-column: span var(--span, 1);
   }
 }
 
@@ -74,16 +89,6 @@ section, footer {
   .project-tiles {
     grid-auto-rows: 400px;
   }
-}
-
-/* Tile entrance animation */
-.project-tiles > * {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.project-tiles > .tile-visible {
-  opacity: 1;
 }
 
 /* Tile accent hover — link color uses --accent */
@@ -94,43 +99,6 @@ section, footer {
 
 .group:hover .tile-link {
   color: var(--accent, #fff);
-}
-
-/* ── Tile device frames ──────────────────────────────── */
-.tile-frame {
-  position: relative;
-  overflow: hidden;
-}
-
-/* Browser frame: thin top bar */
-.tile-frame[data-presentation="browser"]::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 20px;
-  background: rgba(0, 0, 0, 0.06);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* macOS frame: rounded corners with subtle border */
-.tile-frame[data-presentation="macos"] {
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
-}
-
-/* iPhone frame: bezel border rendering */
-.tile-frame[data-presentation="iphone"]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  border: 4px solid #1a1a1a;
-  pointer-events: none;
-  z-index: 2;
 }
 
 /* ── Tile gradient overlay ───────────────────────────── */

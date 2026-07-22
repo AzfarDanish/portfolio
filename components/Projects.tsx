@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
 import { projects } from "@/lib/data";
 import Reveal from "./Reveal";
 
@@ -26,6 +25,13 @@ const PRIORITY_GRADIENT: Record<string, string> = {
   experiment: "33%",
 };
 
+const PRIORITY_TITLE: Record<string, string> = {
+  flagship: "text-xl md:text-2xl",
+  featured: "text-lg md:text-xl",
+  standard: "text-base md:text-lg",
+  experiment: "text-sm md:text-base",
+};
+
 function packSpans(list: { layout: string; thumbnail?: string }[]): number[] {
   const spans = list.map(p => LAYOUT_SPAN[p.layout]);
   const total = spans.reduce((a, b) => a + b, 0);
@@ -36,7 +42,6 @@ function packSpans(list: { layout: string; thumbnail?: string }[]): number[] {
   const result = [...spans];
   let remaining = gap;
 
-  // First pass: extend only projects that have a real screenshot
   for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
     if (!list[i].thumbnail) continue;
     const canAdd = Math.min(remaining, 4 - result[i]);
@@ -44,7 +49,6 @@ function packSpans(list: { layout: string; thumbnail?: string }[]): number[] {
     remaining -= canAdd;
   }
 
-  // Second pass: if still needed, extend any remaining project (placeholders last resort)
   for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
     const canAdd = Math.min(remaining, 4 - result[i]);
     result[i] += canAdd;
@@ -52,42 +56,6 @@ function packSpans(list: { layout: string; thumbnail?: string }[]): number[] {
   }
 
   return result;
-}
-
-const PRIORITY_TITLE: Record<string, string> = {
-  flagship: "text-xl md:text-2xl",
-  featured: "text-lg md:text-xl",
-  standard: "text-base md:text-lg",
-  experiment: "text-sm md:text-base",
-};
-
-function useInView(delay: number) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    let timer: ReturnType<typeof setTimeout>;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          timer = setTimeout(() => setInView(true), delay);
-          observer.unobserve(el);
-        }
-      },
-      { rootMargin: "0px 0px -50px 0px", threshold: 0 }
-    );
-    observer.observe(el);
-
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-    };
-  }, [delay]);
-
-  return { ref, inView };
 }
 
 export default function Projects() {
@@ -109,7 +77,7 @@ export default function Projects() {
       </div>
 
       <div className="px-6 md:px-12 lg:px-16">
-        <div className="project-tiles bg-[#e2e2e2] gap-px">
+        <div className="project-tiles gap-px">
           {projects.map((p, i) => (
             <Tile key={p.slug} p={p} span={spans[i]} index={i} />
           ))}
@@ -120,23 +88,22 @@ export default function Projects() {
 }
 
 function Tile({ p, span, index }: { p: typeof projects[number]; span: number; index: number }) {
-  const { ref, inView } = useInView(index * 30);
   const hasImage = !!p.thumbnail;
   const focusPos = FOCUS_POSITION[p.imageFocus] ?? "50% 50%";
 
   return (
     <a
-      ref={ref}
       href={p.link ?? p.github ?? "#"}
       target={p.link || p.github ? "_blank" : undefined}
       rel="noopener noreferrer"
-      className={`group relative block overflow-hidden no-underline ${inView ? "tile-visible" : ""}`}
+      className="group relative block overflow-hidden no-underline"
       style={{
-        gridColumn: `span ${span}`,
+        "--span": span,
         "--accent": p.accentColor,
+        "--tile-index": index,
       } as React.CSSProperties}
     >
-      <div className="tile-frame w-full h-full" data-presentation={p.presentation}>
+      <div className="w-full h-full">
         {hasImage ? (
           <img
             src={p.thumbnail}
