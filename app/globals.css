@@ -26,6 +26,10 @@ section, footer {
   contain-intrinsic-size: 800px;
 }
 
+.projects-section {
+  content-visibility: visible;
+}
+
 /* ── Scroll reveal — NO will-change, NO translate transforms ── */
 /* Using opacity-only creates zero compositor overhead. Translate triggers layout on some engines. */
 .reveal { opacity: 0; transition: opacity 0.3s ease; }

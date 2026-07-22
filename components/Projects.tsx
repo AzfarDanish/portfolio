@@ -94,7 +94,7 @@ export default function Projects() {
   const spans = packSpans(projects);
 
   return (
-    <section id="projects" className="py-24 md:py-32 bg-white scroll-mt-24">
+    <section id="projects" className="py-24 md:py-32 bg-white scroll-mt-24 projects-section">
       <div className="px-6 md:px-12 lg:px-16">
         <div className="max-w-6xl mx-auto">
           <Reveal>
