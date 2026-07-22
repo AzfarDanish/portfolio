@@ -26,6 +26,24 @@ const PRIORITY_GRADIENT: Record<string, string> = {
   experiment: "33%",
 };
 
+function packSpans(spans: number[]): number[] {
+  const total = spans.reduce((a, b) => a + b, 0);
+  const remainder = total % 4;
+  if (remainder === 0) return spans;
+
+  const gap = 4 - remainder;
+  const result = [...spans];
+  let remaining = gap;
+
+  for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
+    const canAdd = Math.min(remaining, 4 - result[i]);
+    result[i] += canAdd;
+    remaining -= canAdd;
+  }
+
+  return result;
+}
+
 const PRIORITY_TITLE: Record<string, string> = {
   flagship: "text-xl md:text-2xl",
   featured: "text-lg md:text-xl",
@@ -63,6 +81,8 @@ function useInView(delay: number) {
 }
 
 export default function Projects() {
+  const spans = packSpans(projects.map(p => LAYOUT_SPAN[p.layout]));
+
   return (
     <section id="projects" className="py-24 md:py-32 bg-white scroll-mt-24">
       <div className="px-6 md:px-12 lg:px-16">
@@ -81,7 +101,7 @@ export default function Projects() {
       <div className="px-6 md:px-12 lg:px-16">
         <div className="project-tiles bg-[#e2e2e2] gap-px">
           {projects.map((p, i) => (
-            <Tile key={p.slug} p={p} index={i} />
+            <Tile key={p.slug} p={p} span={spans[i]} index={i} />
           ))}
         </div>
       </div>
@@ -89,9 +109,8 @@ export default function Projects() {
   );
 }
 
-function Tile({ p, index }: { p: typeof projects[number]; index: number }) {
+function Tile({ p, span, index }: { p: typeof projects[number]; span: number; index: number }) {
   const { ref, inView } = useInView(index * 30);
-  const span = LAYOUT_SPAN[p.layout];
   const hasImage = !!p.thumbnail;
   const focusPos = FOCUS_POSITION[p.imageFocus] ?? "50% 50%";
 
