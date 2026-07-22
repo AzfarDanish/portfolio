@@ -10,8 +10,8 @@ export default function Services() {
             Here&apos;s what I charge, and what you get.
           </h2>
           <p className="text-sm text-muted mb-14 max-w-lg">
-            Fixed pricing, no hidden fees. If your project doesn&apos;t fit one of these, 
-            just ask — I&apos;ll quote you within a day.
+            Fixed pricing, no surprises. If your project doesn&apos;t fit one of these, 
+            I&apos;ll quote you within a day.
           </p>
         </Reveal>
 
@@ -36,20 +36,6 @@ export default function Services() {
                 </div>
               </div>
             ))}
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <div className="mt-14 bg-[#f8fafc] p-8 -mx-6 md:-mx-12 lg:-mx-16 px-6 md:px-12 lg:px-16">
-            <p className="text-sm text-muted mb-1">
-              Not sure which fits? I don&apos;t upsell — I&apos;ll tell you what you actually need.
-            </p>
-            <a href="#contact" className="text-sm font-bold text-blue hover:text-navy transition-colors inline-flex items-center gap-1 mt-2">
-              Tell me about your project
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
           </div>
         </Reveal>
       </div>

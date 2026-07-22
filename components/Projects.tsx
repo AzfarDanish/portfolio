@@ -46,14 +46,13 @@ function generatePlaceholderSVG(name: string, stack: string[], i: number, featur
 
 export default function Projects() {
   const [viewer, setViewer] = useState<{ src: string; name: string } | null>(null);
+  const productionProjects = projects.filter(p => p.tier === "production");
+  const experimentProjects = projects.filter(p => p.tier === "experiment");
 
   return (
     <section id="projects" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-white">
       <div className="max-w-6xl mx-auto">
         <Reveal>
-          <div className="mb-6">
-            <span className="text-[0.625rem] text-emerald font-bold tracking-[0.15em] uppercase">Portfolio</span>
-          </div>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">
             Shipped and running
           </h2>
@@ -62,68 +61,43 @@ export default function Projects() {
           </p>
         </Reveal>
 
+        {/* Production work */}
+        <div className="mb-4">
+          <span className="text-[0.625rem] text-emerald font-bold tracking-[0.15em] uppercase">Client &amp; Production Work</span>
+        </div>
         <div className="project-grid gap-8">
-          {projects.map((project, i) => {
+          {productionProjects.map((project, i) => {
             const isFeatured = i === 0 || i === 6;
-
             return (
               <Reveal key={project.slug} variant="up" delay={i * 30}>
-                <article className={`project-item border border-[#e2e2e2] hover:border-emerald/30 transition-colors ${
-                  isFeatured ? "project-featured" : ""
-                }`}>
+                <article className={`project-item border border-[#e2e2e2] hover:border-emerald/30 transition-colors ${isFeatured ? "project-featured" : ""}`}>
                   <button
-                    onClick={() => setViewer({
-                      src: generatePlaceholderSVG(project.name, project.stack, i, isFeatured),
-                      name: project.name,
-                    })}
+                    onClick={() => setViewer({ src: generatePlaceholderSVG(project.name, project.stack, i, isFeatured), name: project.name })}
                     className="w-full block text-left cursor-pointer"
                   >
-                    <ProjectMockup
-                      name={project.name}
-                      stack={project.stack}
-                      colorIndex={i}
-                      featured={isFeatured}
-                    />
+                    <ProjectMockup name={project.name} stack={project.stack} colorIndex={i} featured={isFeatured} />
                   </button>
-
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <h3 className="text-lg font-bold text-ink">{project.name}</h3>
-                      <span className={`text-[0.625rem] font-bold whitespace-nowrap ${
-                        project.status.includes("Active") ? "text-emerald" :
-                        project.status.includes("Hackathon") ? "text-amber" :
-                        "text-muted"
-                      }`}>
-                        {project.status.includes("Active") ? "● Active" :
-                         project.status.includes("Hackathon") ? "○ Hackathon" :
-                         "○ In Dev"}
+                      <span className={`text-[0.625rem] font-bold whitespace-nowrap ${project.status.includes("Active") ? "text-emerald" : "text-muted"}`}>
+                        {project.status.includes("Active") ? "● Active" : "○ In Dev"}
                       </span>
                     </div>
-
                     <p className="text-sm text-muted leading-relaxed mb-2">{project.punchline}</p>
                     <p className="text-xs text-muted/60 mb-4 leading-relaxed">{project.description}</p>
-
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {project.stack.slice(0, 4).map((tech) => (
-                        <span key={tech} className="text-[0.625rem] text-muted border border-[#e2e2e2] px-2 py-0.5">
-                          {tech}
-                        </span>
+                        <span key={tech} className="text-[0.625rem] text-muted border border-[#e2e2e2] px-2 py-0.5">{tech}</span>
                       ))}
-                      {project.stack.length > 4 && (
-                        <span className="text-[0.625rem] text-muted">+{project.stack.length - 4}</span>
-                      )}
+                      {project.stack.length > 4 && <span className="text-[0.625rem] text-muted">+{project.stack.length - 4}</span>}
                     </div>
-
                     <div className="flex items-center gap-4">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-emerald hover:text-ink transition-colors">
-                          Live site →
-                        </a>
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-emerald hover:text-ink transition-colors">Live site →</a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-muted hover:text-ink transition-colors">
-                          Source →
-                        </a>
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-muted hover:text-ink transition-colors">Source →</a>
                       )}
                     </div>
                   </div>
@@ -133,17 +107,42 @@ export default function Projects() {
           })}
         </div>
 
-        <Reveal>
+        {/* Experiments */}
+        {experimentProjects.length > 0 && (
           <div className="mt-16">
-            <p className="text-sm text-muted">
-              Want something like this?{" "}
-              <a href="#contact" className="text-emerald font-bold hover:text-ink transition-colors">
-                Let&apos;s talk
-              </a>
-              .
-            </p>
+            <div className="mb-6">
+              <span className="text-[0.625rem] text-muted font-bold tracking-[0.15em] uppercase">Experiments &amp; Side Projects</span>
+            </div>
+            <div className="project-grid gap-8">
+              {experimentProjects.map((project, i) => (
+                <Reveal key={project.slug} variant="up" delay={i * 30}>
+                  <article className="project-item border border-[#e2e2e2] hover:border-emerald/30 transition-colors opacity-60 hover:opacity-100">
+                    <button
+                      onClick={() => setViewer({ src: generatePlaceholderSVG(project.name, project.stack, projects.indexOf(project), false), name: project.name })}
+                      className="w-full block text-left cursor-pointer"
+                    >
+                      <ProjectMockup name={project.name} stack={project.stack} colorIndex={projects.indexOf(project)} featured={false} />
+                    </button>
+                    <div className="p-6">
+                      <h3 className="text-lg font-bold text-ink mb-3">{project.name}</h3>
+                      <p className="text-sm text-muted leading-relaxed mb-2">{project.punchline}</p>
+                      <p className="text-xs text-muted/60 mb-4 leading-relaxed">{project.description}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {project.stack.slice(0, 4).map((tech) => (
+                          <span key={tech} className="text-[0.625rem] text-muted border border-[#e2e2e2] px-2 py-0.5">{tech}</span>
+                        ))}
+                        {project.stack.length > 4 && <span className="text-[0.625rem] text-muted">+{project.stack.length - 4}</span>}
+                      </div>
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-muted hover:text-ink transition-colors">Source →</a>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </Reveal>
+        )}
       </div>
 
       {viewer && (

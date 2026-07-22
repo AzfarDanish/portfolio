@@ -1,16 +1,14 @@
 import Image from "next/image";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
   { label: "Work", href: "#projects" },
+  { label: "Services", href: "#services" },
   { label: "Contact", href: "#contact" },
 ];
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col bg-white overflow-hidden">
-      {/* Nav */}
       <header className="relative z-10 pt-6 md:pt-10 px-6 md:px-12 lg:px-16">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <a href="#" className="text-sm font-bold tracking-tight text-ink shrink-0">
@@ -23,7 +21,7 @@ export default function Hero() {
               </a>
             ))}
           </nav>
-          <a href="#contact" className="text-xs font-medium text-white bg-blue px-5 py-2 hover:bg-navy transition-colors hidden md:inline-block">
+          <a href="#contact" className="text-xs font-bold text-white bg-blue px-5 py-2.5 hover:bg-navy transition-colors hidden md:inline-block shadow-sm">
             Get a website
           </a>
           <div className="md:hidden flex items-center gap-4 overflow-x-auto no-scrollbar">
@@ -32,11 +30,13 @@ export default function Hero() {
                 {link.label}
               </a>
             ))}
+            <a href="#contact" className="text-xs font-bold text-white bg-blue px-3 py-1.5 hover:bg-navy transition-colors">
+              Contact
+            </a>
           </div>
         </div>
       </header>
 
-      {/* Hero content */}
       <div className="flex-1 flex flex-col md:flex-row items-center max-w-6xl mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-0">
         <div className="flex-1 z-10">
           <p className="text-xs font-bold text-muted tracking-widest mb-4">
@@ -46,23 +46,20 @@ export default function Hero() {
             I make websites that pay for themselves.
           </h1>
           <p className="text-base text-muted leading-relaxed mb-8 max-w-md">
-            I build fast, conversion-focused websites for Malaysian businesses.
             9 projects shipped. Every site built with Next.js and TypeScript.
+            Fast, conversion-focused, built for Malaysian businesses.
           </p>
-          <div className="flex gap-3">
-            <a href="#projects" className="inline-flex items-center gap-2 bg-ink text-white px-6 py-3 text-sm font-medium hover:bg-blue transition-colors">
-              See my work
+          <div className="flex gap-4">
+            <a href="#contact" className="inline-flex items-center gap-2 bg-ink text-white px-7 py-3.5 text-sm font-bold hover:bg-blue transition-colors shadow-sm">
+              Get your website
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <a href="#contact" className="inline-flex items-center gap-2 border border-[#e2e2e2] text-ink px-6 py-3 text-sm font-medium hover:bg-emerald hover:text-white hover:border-emerald transition-colors">
-              Get a quote
+            <a href="#projects" className="text-xs text-muted hover:text-ink transition-colors self-center">
+              See work →
             </a>
           </div>
-          <p className="text-xs text-muted/50 mt-4">
-            Inquiries respond within 24 hours • Malaysia-based, remote-friendly
-          </p>
         </div>
 
         <div className="md:w-[45%] mt-10 md:mt-0 relative">

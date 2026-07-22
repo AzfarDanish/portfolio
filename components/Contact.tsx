@@ -63,10 +63,6 @@ export default function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           <Reveal variant="left">
             <div className="space-y-6">
-              <p className="text-sm text-white/70 leading-relaxed">
-                Have a project, need a website, or just want to ask a question? 
-                I don&apos;t bite, and I don&apos;t upsell.
-              </p>
               <div className="space-y-5">
                 <div>
                   <p className="text-[0.625rem] text-blue-300 font-bold tracking-widest uppercase mb-1">Response time</p>

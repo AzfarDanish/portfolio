@@ -1,9 +1,5 @@
-import { profile } from "@/lib/data";
 import Image from "next/image";
 import Reveal from "./Reveal";
-
-const SHOW_PHOTO = true;
-const PHOTO_SRC = "/photo.png";
 
 export default function About() {
   return (
@@ -12,27 +8,25 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
           <Reveal variant="left">
             <div>
-              {SHOW_PHOTO && (
-                <div className="mb-10">
-                  <div className="relative w-48 h-60 overflow-hidden">
-                    <Image src={PHOTO_SRC} alt="Azfar" fill sizes="192px" className="object-cover object-top" />
-                  </div>
+              <div className="mb-10">
+                <div className="relative w-48 h-60 overflow-hidden">
+                  <Image src="/photo.png" alt="Azfar" fill sizes="192px" className="object-cover object-top" />
                 </div>
-              )}
+              </div>
               <p className="text-sm text-blue-300 font-bold tracking-widest mb-4 uppercase">
-                CS Undergraduate — Malaysia
+                Malaysia — Next.js + TypeScript
               </p>
               <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-                I don&apos;t wait for permission. I ship.
+                I deliver on time, on budget.
               </h2>
               <div className="space-y-4">
                 <p className="text-sm md:text-base text-white/70 leading-relaxed">
-                  I&apos;m a Computer Science undergraduate who builds real software — not just academic prototypes. 
-                  My work spans macOS apps in Swift, full-stack web with Next.js, and applied AI for Southeast Asian problems.
+                  I build real software — macOS apps in Swift, full-stack web with Next.js, 
+                  and applied AI for Southeast Asian problems. No page builders, no bloated templates.
                 </p>
                 <p className="text-sm md:text-base text-white/70 leading-relaxed">
-                  You need a website that loads fast and converts visitors into customers. I build exactly that — 
-                  no page builders, no bloated templates, no endless revisions.
+                  Every project has a fixed timeline and clear milestones. 
+                  You get a website that loads fast and converts visitors — on time and on budget.
                 </p>
               </div>
             </div>
@@ -41,13 +35,10 @@ export default function About() {
           <Reveal variant="right">
             <div>
               <div className="mb-8">
-                <p className="text-sm font-bold text-white mb-4 tracking-wide">
-                  Recent stats
-                </p>
-                <div className="grid grid-cols-4 gap-px bg-white/10">
+                <p className="text-sm font-bold text-white mb-4 tracking-wide">Stats</p>
+                <div className="grid grid-cols-3 gap-px bg-white/10">
                   {[
-                    { n: "9", label: "Projects" },
-                    { n: "7", label: "Awards" },
+                    { n: "9", label: "Projects shipped" },
                     { n: "2024", label: "First shipped" },
                     { n: "✓", label: "Available now" },
                   ].map((stat) => (

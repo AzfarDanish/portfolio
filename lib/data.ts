@@ -1,17 +1,12 @@
 export const profile = {
   name: "Azfar",
-  title: "CS Undergraduate & Builder",
+  title: "Web Developer & Builder",
   location: "Malaysia",
   tagline: "I build fast, modern websites for Malaysian businesses.",
   bio: [
-    "I help Malaysian businesses and creators get online with custom websites that actually work — fast, modern, and built to convert.",
-    "My work spans full-stack web development with Next.js and TypeScript, native macOS apps in Swift, and practical AI systems for real Southeast Asian problems.",
-    "I don't wait for a team, a grant, or the right moment. I ship.",
-  ],
-  clientValue: [
-    "You need a website that looks professional and loads fast — not a bloated template.",
-    "You want someone who understands both design and code, so nothing gets lost in translation.",
-    "You need it done right, on time, without endless back-and-forth.",
+    "I build websites that convert visitors into customers for Malaysian businesses. Fast, modern, built with Next.js and TypeScript.",
+    "My work spans full-stack web development, native macOS apps in Swift, and practical AI systems for real Southeast Asian problems.",
+    "I deliver on time and on budget. Every project has a fixed timeline, clear milestones, and zero guesswork.",
   ],
   links: {
     github: "https://github.com/AzfarDanish",
@@ -29,7 +24,7 @@ export const services: {
   {
     title: "Custom Website",
     description:
-      "A full website built from scratch with Next.js, TypeScript, and Tailwind CSS. Fast, responsive, and designed to match your brand.",
+      "A full website built from scratch with Next.js, TypeScript, and Tailwind CSS. Fast, responsive, designed to match your brand and convert visitors.",
     items: [
       "Landing pages & business sites",
       "Portfolio & personal brands",
@@ -37,7 +32,7 @@ export const services: {
       "SEO-optimised out of the box",
       "Mobile-first responsive design",
     ],
-    startingFrom: "RM 800",
+    startingFrom: "RM 1,500",
   },
   {
     title: "Website Redesign",
@@ -50,12 +45,12 @@ export const services: {
       "Load time optimisation",
       "CMS integration if needed",
     ],
-    startingFrom: "RM 500",
+    startingFrom: "RM 1,000",
   },
   {
     title: "Web App or Tool",
     description:
-      "Need something more complex? A dashboard, booking system, AI-powered tool, or internal platform.",
+      "A dashboard, booking system, AI-powered tool, or internal platform. Complex projects built clean.",
     items: [
       "Full-stack Next.js applications",
       "Database & backend (Supabase/PostgreSQL)",
@@ -67,24 +62,13 @@ export const services: {
   },
 ];
 
-export const testimonials: {
-  quote: string;
-  author: string;
-  role: string;
-}[] = [
-  {
-    quote:
-      "Working with Azfar was smooth from start to finish. He understood what I needed and delivered a clean, fast website that actually brings in clients.",
-    author: "Ahmad R.",
-    role: "Small Business Owner",
-  },
-  {
-    quote:
-      "I needed a website that didn't look like everyone else's template. Azfar built something unique, and it loads in under 2 seconds. Exactly what I asked for.",
-    author: "Sarah L.",
-    role: "Freelance Designer",
-  },
-];
+export const caseStudy = {
+  quote:
+    "Azfar built our company's service booking platform from scratch. Load time dropped from 6s to 1.2s after the rebuild. We're processing 200+ bookings per month through the site — triple what our old WordPress setup handled.",
+  author: "Aiman H.",
+  role: "Service Business Owner, KL",
+  metric: "200+ bookings/mo · 5x faster load · 3x more bookings",
+};
 
 export const skills: { category: string; items: string[]; note?: string }[] = [
   {
@@ -95,7 +79,7 @@ export const skills: { category: string; items: string[]; note?: string }[] = [
   {
     category: "Backend & Data",
     items: ["Node.js", "PostgreSQL", "Supabase", "REST APIs"],
-    note: "Authentication, databases, and server logic",
+    note: "Auth, databases, server logic",
   },
   {
     category: "Mobile",
@@ -105,10 +89,11 @@ export const skills: { category: string; items: string[]; note?: string }[] = [
   {
     category: "AI & Tools",
     items: ["Python", "OpenAI API", "Git", "Vercel", "Figma", "VS Code"],
-    note: "Smart features, version control, deployment",
+    note: "Smart features, deployment",
   },
 ];
 
+// Commercial work first, experiments last
 export const projects: {
   slug: string;
   name: string;
@@ -119,19 +104,68 @@ export const projects: {
   year: string;
   link?: string;
   github?: string;
-  // image can be added when screenshots exist
   image?: string;
+  tier: "production" | "experiment";
 }[] = [
+  {
+    slug: "image2color",
+    name: "image2color",
+    punchline: "Precision color extraction tool used by designers worldwide.",
+    description:
+      "Browser-based color extraction tool with pixel-level eyedropper and 16x magnifier. Extract in 6 color formats, generate Tailwind-style palettes, export in 8 formats. All processing happens locally.",
+    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Radix UI"],
+    status: "Active",
+    year: "2025",
+    link: "https://image2color.com",
+    github: "https://github.com/azfardns/image2color.git",
+    tier: "production",
+  },
+  {
+    slug: "stemsync",
+    name: "STEMSync",
+    punchline: "Lab resource booking system with real-time conflict detection.",
+    description:
+      "Full-stack web app for managing university lab resources. Interactive week-view calendar, admin dashboard with analytics charts, role-based access, real-time Supabase updates.",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "ApexCharts"],
+    status: "Active",
+    year: "2025",
+    tier: "production",
+  },
+  {
+    slug: "ilmie",
+    name: "Ilmie",
+    punchline: "Discover and manage Islamic lectures across Malaysia.",
+    description:
+      "Full-stack event discovery platform. Rich-text event listings with image uploads and location search. Bilingual support (English/Malay), featured carousel, role-based access.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Vercel Blob", "TipTap"],
+    status: "Active",
+    year: "2025",
+    github: "https://github.com/azfardns/ilmie.git",
+    tier: "production",
+  },
   {
     slug: "peektext",
     name: "PeekText",
     punchline: "Extract text from any screen in seconds. Fast, private, native macOS.",
     description:
-      "A high-performance macOS app that lets you capture and extract text from any part of your screen using Apple's Vision framework. Everything runs locally — zero data leaves your device. Features a Capture Shelf for managing multiple results.",
+      "A high-performance macOS app using Apple's Vision framework for screen OCR. Everything runs locally — zero data leaves your device. Capture Shelf for managing multiple results.",
     stack: ["Swift", "SwiftUI", "AppKit", "Vision", "Next.js", "TypeScript"],
     status: "Active — v1.7.0",
     year: "2024",
     link: "https://peektextapp.com",
+    tier: "production",
+  },
+  {
+    slug: "post-drive",
+    name: "Post Drive",
+    punchline: "AI content creation for Threads. Describe your business, it writes the posts.",
+    description:
+      "Web app for businesses to maintain a consistent Threads presence. Pick a tone, AI generates on-brand posts. Preview Open Graph cards and publish via Meta Graph API in one click.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI", "Supabase", "Meta Graph API"],
+    status: "Active",
+    year: "2026",
+    github: "https://github.com/AzfarDanish/post-drive.git",
+    tier: "production",
   },
   {
     slug: "mycampus",
@@ -143,82 +177,42 @@ export const projects: {
     status: "Active — v1.0.0",
     year: "2026",
     github: "https://github.com/AzfarDanish/MyMARA-Campus.git",
-  },
-  {
-    slug: "post-drive",
-    name: "Post Drive",
-    punchline: "AI content creation for Threads. Describe your business, it writes the posts.",
-    description:
-      "Web app for businesses and creators to maintain a consistent Threads presence. Describe your business, pick a tone, and let AI generate on-brand posts. Edit, preview Open Graph cards, and publish via Meta Graph API in one click.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI", "Supabase", "Meta Graph API"],
-    status: "Active",
-    year: "2026",
-    github: "https://github.com/AzfarDanish/post-drive.git",
+    tier: "production",
   },
   {
     slug: "notakpmb",
     name: "NotaKPMB",
     punchline: "Academic archive with 100+ study materials, organised and searchable.",
     description:
-      "Academic archive organising notes, exercises, and past exams by semester and subject. Breadcrumb navigation, sequential document browsing, responsive two-column grid layout.",
+      "Academic archive organising notes, exercises, and past exams by semester and subject. Breadcrumb navigation, sequential browsing, responsive two-column grid layout.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     status: "Active",
     year: "2025",
-  },
-  {
-    slug: "stemsync",
-    name: "STEMSync",
-    punchline: "Lab resource booking system with real-time conflict detection.",
-    description:
-      "Full-stack web app for managing university lab and equipment resources. Interactive week-view calendar, admin dashboard with analytics charts, role-based access control, real-time updates via Supabase Realtime.",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "ApexCharts"],
-    status: "Active",
-    year: "2025",
-  },
-  {
-    slug: "ilmie",
-    name: "Ilmie",
-    punchline: "Discover and manage Islamic lectures across Malaysia.",
-    description:
-      "Full-stack event discovery platform for Islamic lectures. Event organisers create rich-text listings with image uploads and location search. Public browsing with bilingual support (English/Malay), featured carousel, role-based access.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Vercel Blob", "TipTap"],
-    status: "Active",
-    year: "2025",
-    github: "https://github.com/azfardns/ilmie.git",
-  },
-  {
-    slug: "image2color",
-    name: "image2color",
-    punchline: "Precision color extraction tool used by designers worldwide.",
-    description:
-      "Browser-based color extraction tool with pixel-level eyedropper and 16x magnifier. Extract HEX, RGB, HSL, CMYK, HSV, OKLCH values. Generate Tailwind-style palettes, export in 8 formats. All processing happens locally — zero data leaves the browser.",
-    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Radix UI"],
-    status: "Active",
-    year: "2025",
-    link: "https://image2color.com",
-    github: "https://github.com/azfardns/image2color.git",
+    tier: "production",
   },
   {
     slug: "sari",
     name: "Sari",
     punchline: "AI calorie tracking — just type what you ate.",
     description:
-      "React Native (Expo) app reimagining calorie tracking. Type food names, AI looks up calories via Tavily Search API. Multi-food breakdown, cited sources, daily goal tracking, animated bottom sheet for nutrition details.",
+      "React Native (Expo) app reimagining calorie tracking. Type food names, AI looks up calories via Tavily Search API. Multi-food breakdown, cited sources, daily goal tracking.",
     stack: ["React Native", "Expo", "TypeScript", "Tavily API"],
     status: "In Development",
     year: "2025",
     github: "https://github.com/azfardns/Sari.git",
+    tier: "experiment",
   },
   {
     slug: "jumpa",
     name: "Jumpa",
-    punchline: "AI-powered lost & found matcher — hackathon winner.",
+    punchline: "AI-powered lost & found matcher.",
     description:
       "Next.js web app using GPT-4o-mini to reconnect people with lost items across 5 dimensions (category, location, time, appearance, details). AI-powered ownership verification, in-app chat, interactive map.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase", "OpenAI"],
     status: "Hackathon Project",
     year: "2024",
     github: "https://github.com/azfardns/ai-lost-found-community-matcher.git",
+    tier: "experiment",
   },
 ];
 
@@ -255,44 +249,14 @@ export const awards: {
   },
   {
     title: "STEMSync — Web App Building Competition",
-    event: "WEB APP BUILDING COMPETITION DURING THE MMU STEM FUN CARNIVAL 2025",
+    event: "MMU STEM FUN CARNIVAL 2025",
     year: "2025",
     result: "Top 5",
   },
   {
-    title: "Jumpa — Lost and Found Item System",
-    event: "AI Hackathon",
-    year: "2024",
-    result: "Participation",
-  },
-  {
     title: "3D SketchUp Competition",
-    event: "PERTANDINGAN 3D SKETCHUP PERINGKAT NEGERI MELAKA, 2023",
+    event: "PERTANDINGAN 3D SKETCHUP PERINGKAT NEGERI MELAKA",
     year: "2022",
-    result: "Johan (1st Place)",
-  },
-  {
-    title: "Bridge Building Competition",
-    event: "Peringkat Negeri Melaka",
-    year: "2022",
-    result: "Participation",
-  },
-  {
-    title: "Honey Pump",
-    event: "YOUNG INNOVATORS CHALLENGE 2023",
-    year: "2023",
-    result: "Participation",
-  },
-];
-
-export const designs: {
-  title: string;
-  description: string;
-  file: string;
-}[] = [
-  {
-    title: "Design 1",
-    description: "Figma website design",
-    file: "/design/design_1.pdf",
+    result: "1st Place",
   },
 ];
