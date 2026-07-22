@@ -119,8 +119,8 @@ export const projects: {
     description:
       "React Native + Expo mobile app solving four campus problems: Lost & Found, Classroom Booking, Leave Requests, and Digital Bulletin Board.",
     stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript"],
-    priority: "standard",
-    layout: "quarter",
+    priority: "flagship",
+    layout: "full",
     presentation: "iphone",
     imageFocus: "phone",
     accentColor: "#4F46E5",
