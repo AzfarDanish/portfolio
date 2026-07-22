@@ -26,7 +26,8 @@ const PRIORITY_GRADIENT: Record<string, string> = {
   experiment: "33%",
 };
 
-function packSpans(spans: number[]): number[] {
+function packSpans(list: { layout: string; thumbnail?: string }[]): number[] {
+  const spans = list.map(p => LAYOUT_SPAN[p.layout]);
   const total = spans.reduce((a, b) => a + b, 0);
   const remainder = total % 4;
   if (remainder === 0) return spans;
@@ -35,6 +36,15 @@ function packSpans(spans: number[]): number[] {
   const result = [...spans];
   let remaining = gap;
 
+  // First pass: extend only projects that have a real screenshot
+  for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
+    if (!list[i].thumbnail) continue;
+    const canAdd = Math.min(remaining, 4 - result[i]);
+    result[i] += canAdd;
+    remaining -= canAdd;
+  }
+
+  // Second pass: if still needed, extend any remaining project (placeholders last resort)
   for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
     const canAdd = Math.min(remaining, 4 - result[i]);
     result[i] += canAdd;
@@ -81,7 +91,7 @@ function useInView(delay: number) {
 }
 
 export default function Projects() {
-  const spans = packSpans(projects.map(p => LAYOUT_SPAN[p.layout]));
+  const spans = packSpans(projects);
 
   return (
     <section id="projects" className="py-24 md:py-32 bg-white scroll-mt-24">
