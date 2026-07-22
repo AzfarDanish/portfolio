@@ -2,7 +2,7 @@ import { awards } from "@/lib/data";
 
 export default function Awards() {
   return (
-    <section id="awards" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
+    <section id="awards" className="py-20 md:py-28 px-6 md:px-12 lg:px-16 w-full">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -19,7 +19,7 @@ export default function Awards() {
         {awards.map((award, i) => (
           <div
             key={i}
-            className="flex flex-col md:grid md:grid-cols-[auto_1fr_auto] gap-1 md:gap-4 py-5 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-4 -mx-4 md:px-6 md:-mx-6"
+            className="flex flex-col md:grid md:grid-cols-[auto_1fr_auto] gap-1 md:gap-4 py-5 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-0"
           >
             {/* Date column */}
             <div className="font-mono text-[0.6875rem] text-muted md:pt-0.5 md:w-16 shrink-0">

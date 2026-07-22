@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -14,7 +13,6 @@ export default function Home() {
   return (
     <SiteShell>
       <main className="bg-paper min-h-screen">
-        <Navbar />
         <Hero />
         <About />
         <Skills />

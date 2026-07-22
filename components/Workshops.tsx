@@ -21,7 +21,7 @@ export default function Workshops() {
   const waLink = `https://wa.me/${waNumber.startsWith("0") ? "60" + waNumber.slice(1) : waNumber}`;
 
   return (
-    <section id="workshops" className="py-20 md:py-28 px-6 max-w-5xl mx-auto overflow-x-hidden">
+    <section id="workshops" className="py-20 md:py-28 px-6 md:px-12 lg:px-16 w-full overflow-x-hidden">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
@@ -38,7 +38,7 @@ export default function Workshops() {
         {workshops.map((session, i) => (
           <div
             key={i}
-            className="flex flex-col md:flex-row gap-4 md:gap-8 py-6 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors md:px-6 md:-mx-6"
+            className="flex flex-col md:flex-row gap-4 md:gap-8 py-6 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors md:px-6"
           >
             {/* Poster */}
             <div className="relative left-1/2 -ml-[50vw] w-screen md:static md:ml-0 md:w-auto md:min-w-72 md:shrink-0 flex justify-center md:justify-start md:self-start">

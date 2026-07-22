@@ -2,7 +2,7 @@ import { projects } from "@/lib/data";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 md:py-28 px-6 max-w-5xl mx-auto">
+    <section id="projects" className="py-20 md:py-28 px-6 md:px-12 lg:px-16 w-full">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-16">
         <span className="font-mono text-xs text-muted tracking-widest uppercase">
