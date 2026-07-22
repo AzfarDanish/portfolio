@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-slate text-white">
+    <section id="skills" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-slate text-white scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-4 max-w-2xl">

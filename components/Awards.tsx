@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function Awards() {
   return (
-    <section id="awards" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-[#f8fafc]">
+    <section id="awards" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-[#f8fafc] scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <p className="text-sm text-blue font-bold mb-4 tracking-wide">Competition results</p>

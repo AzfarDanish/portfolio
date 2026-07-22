@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function About() {
   return (
-    <section id="about" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-navy text-white">
+    <section id="about" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-navy text-white scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
           <Reveal variant="left">

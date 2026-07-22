@@ -50,7 +50,7 @@ export default function Projects() {
   const experimentProjects = projects.filter(p => p.tier === "experiment");
 
   return (
-    <section id="projects" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-white">
+    <section id="projects" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-white scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MobileMenu from "./MobileMenu";
 
 const navLinks = [
   { label: "Work", href: "#projects" },
@@ -8,8 +9,8 @@ const navLinks = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col bg-white overflow-hidden">
-      <header className="relative z-10 pt-6 md:pt-10 px-6 md:px-12 lg:px-16">
+    <section className="relative min-h-screen flex flex-col bg-white overflow-hidden pt-20">
+      <header className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-5 px-6 md:px-12 lg:px-16 bg-white/70 backdrop-blur-xl">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <a href="#" className="text-sm font-bold tracking-tight text-ink shrink-0">
             AZFAR DANISH
@@ -24,24 +25,14 @@ export default function Hero() {
           <a href="#contact" className="text-xs font-bold text-white bg-blue px-5 py-2.5 hover:bg-navy transition-colors hidden md:inline-block shadow-sm">
             Get a website
           </a>
-          <div className="md:hidden flex items-center gap-4 overflow-x-auto no-scrollbar">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="text-xs tracking-wide whitespace-nowrap text-muted hover:text-ink transition-colors">
-                {link.label}
-              </a>
-            ))}
-            <a href="#contact" className="text-xs font-bold text-white bg-blue px-3 py-1.5 hover:bg-navy transition-colors">
-              Contact
-            </a>
+          <div className="md:hidden flex items-center">
+            <MobileMenu />
           </div>
         </div>
       </header>
 
       <div className="flex-1 flex flex-col md:flex-row items-center max-w-6xl mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-0">
         <div className="flex-1 z-10">
-          <p className="text-xs font-bold text-muted tracking-widest mb-4">
-            MALAYSIA-BASED — NEXT.JS + TYPESCRIPT
-          </p>
           <h1 className="text-5xl md:text-7xl font-bold leading-[0.95] text-ink mb-6 max-w-lg">
             I make websites that pay for themselves.
           </h1>
@@ -62,7 +53,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="md:w-[45%] mt-10 md:mt-0 relative">
+        <div className="md:w-[55%] mt-10 md:mt-0 relative">
           <Image
             src="/hero_image.png"
             alt="Azfar"

@@ -15,51 +15,37 @@ export default function Home() {
     <main className="min-h-screen">
       <Hero />
 
-      {/* About — wave divider at top */}
       <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="wave" height={100} />
+        <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="fade" />
         <About />
       </div>
 
-      {/* Services — curve divider at top */}
       <div className="relative">
-        <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="curve" height={80} />
+        <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="line" />
         <Services />
       </div>
 
-      {/* Skills — arrow divider at top */}
-      <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="arrow" height={80} />
-        <Skills />
-      </div>
+      <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="fade" />
+      <Skills />
 
-      {/* Projects — mountains divider at top */}
       <div className="relative">
-        <SectionDivider prevBg="#1e293b" nextBg="#ffffff" type="mountains" height={90} />
+        <SectionDivider prevBg="#1e293b" nextBg="#ffffff" type="line" />
         <Projects />
       </div>
 
-      {/* Testimonials — bubble divider at top */}
       <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="bubble" height={70} />
+        <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="fade" />
         <Testimonials />
       </div>
 
-      {/* Awards — skew divider at top */}
-      <div className="relative">
-        <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="skew" height={80} />
-        <Awards />
-      </div>
+      <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="fade" />
+      <Awards />
 
-      {/* Workshops — steps divider at top */}
-      <div className="relative">
-        <SectionDivider prevBg="#f8fafc" nextBg="#ffffff" type="steps" height={70} />
-        <Workshops />
-      </div>
+      <SectionDivider prevBg="#f8fafc" nextBg="#ffffff" type="fade" />
+      <Workshops />
 
-      {/* Contact — angle divider at top */}
       <div className="relative">
-        <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="angle" height={120} />
+        <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="line" />
         <Contact />
       </div>
 

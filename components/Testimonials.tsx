@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-blue text-white">
+    <section id="testimonials" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-blue text-white scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <p className="text-sm text-white/60 mb-4 font-medium">Case study</p>

@@ -49,7 +49,7 @@ export default function Contact() {
   const charsLeft = MAX_MESSAGE - form.message.length;
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-navy text-white">
+    <section id="contact" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-navy text-white scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">
