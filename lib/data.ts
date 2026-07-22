@@ -93,18 +93,23 @@ export const skills: { category: string; items: string[]; note?: string }[] = [
   },
 ];
 
-// Commercial work first, experiments last
 export const projects: {
   slug: string;
   name: string;
   punchline: string;
   description: string;
   stack: string[];
+  priority: "flagship" | "featured" | "standard" | "experiment";
+  layout: "full" | "three-quarter" | "half" | "quarter";
+  presentation: "raw" | "browser" | "macos" | "iphone";
+  imageFocus: "hero" | "dashboard" | "phone" | "center" | "top";
+  accentColor: string;
+  thumbnail?: string;
+  image?: string;
   status: string;
   year: string;
   link?: string;
   github?: string;
-  image?: string;
   tier: "production" | "experiment";
 }[] = [
   {
@@ -112,8 +117,15 @@ export const projects: {
     name: "image2color",
     punchline: "Precision color extraction tool used by designers worldwide.",
     description:
-      "Browser-based color extraction tool with pixel-level eyedropper and 16x magnifier. Extract in 6 color formats, generate Tailwind-style palettes, export in 8 formats. All processing happens locally.",
+      "Browser-based color extraction tool with pixel-level eyedropper and 16x magnifier. Extract in 6 color formats, generate Tailwind-style palettes, export in 8 formats.",
     stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Radix UI"],
+    priority: "flagship",
+    layout: "full",
+    presentation: "browser",
+    imageFocus: "hero",
+    accentColor: "#2563EB",
+    thumbnail: "/projects/image2color.png",
+    image: "/projects/image2color.png",
     status: "Active",
     year: "2025",
     link: "https://image2color.com",
@@ -127,6 +139,13 @@ export const projects: {
     description:
       "Full-stack web app for managing university lab resources. Interactive week-view calendar, admin dashboard with analytics charts, role-based access, real-time Supabase updates.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "ApexCharts"],
+    priority: "featured",
+    layout: "three-quarter",
+    presentation: "browser",
+    imageFocus: "dashboard",
+    accentColor: "#059669",
+    thumbnail: "/projects/stemsync.png",
+    image: "/projects/stemsync.png",
     status: "Active",
     year: "2025",
     tier: "production",
@@ -138,6 +157,13 @@ export const projects: {
     description:
       "Full-stack event discovery platform. Rich-text event listings with image uploads and location search. Bilingual support (English/Malay), featured carousel, role-based access.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Vercel Blob", "TipTap"],
+    priority: "standard",
+    layout: "quarter",
+    presentation: "browser",
+    imageFocus: "hero",
+    accentColor: "#7C3AED",
+    thumbnail: "/projects/ilmie.png",
+    image: "/projects/ilmie.png",
     status: "Active",
     year: "2025",
     github: "https://github.com/azfardns/ilmie.git",
@@ -150,6 +176,11 @@ export const projects: {
     description:
       "A high-performance macOS app using Apple's Vision framework for screen OCR. Everything runs locally — zero data leaves your device. Capture Shelf for managing multiple results.",
     stack: ["Swift", "SwiftUI", "AppKit", "Vision", "Next.js", "TypeScript"],
+    priority: "featured",
+    layout: "half",
+    presentation: "macos",
+    imageFocus: "center",
+    accentColor: "#F59E0B",
     status: "Active — v1.7.0",
     year: "2024",
     link: "https://peektextapp.com",
@@ -162,6 +193,13 @@ export const projects: {
     description:
       "Web app for businesses to maintain a consistent Threads presence. Pick a tone, AI generates on-brand posts. Preview Open Graph cards and publish via Meta Graph API in one click.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI", "Supabase", "Meta Graph API"],
+    priority: "standard",
+    layout: "half",
+    presentation: "browser",
+    imageFocus: "hero",
+    accentColor: "#0891B2",
+    thumbnail: "/projects/post-drive.png",
+    image: "/projects/post-drive.png",
     status: "Active",
     year: "2026",
     github: "https://github.com/AzfarDanish/post-drive.git",
@@ -172,8 +210,15 @@ export const projects: {
     name: "MyCampus",
     punchline: "Campus management app serving 500+ students and staff.",
     description:
-      "React Native + Expo mobile app solving four campus problems: Lost & Found, Classroom Booking, Leave Requests, and Digital Bulletin Board. Supabase backend with role-based dashboards and real-time notifications.",
+      "React Native + Expo mobile app solving four campus problems: Lost & Found, Classroom Booking, Leave Requests, and Digital Bulletin Board.",
     stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript"],
+    priority: "standard",
+    layout: "quarter",
+    presentation: "iphone",
+    imageFocus: "phone",
+    accentColor: "#4F46E5",
+    thumbnail: "/projects/mycampus.png",
+    image: "/projects/mycampus.png",
     status: "Active — v1.0.0",
     year: "2026",
     github: "https://github.com/AzfarDanish/MyMARA-Campus.git",
@@ -186,6 +231,13 @@ export const projects: {
     description:
       "Academic archive organising notes, exercises, and past exams by semester and subject. Breadcrumb navigation, sequential browsing, responsive two-column grid layout.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    priority: "standard",
+    layout: "quarter",
+    presentation: "browser",
+    imageFocus: "top",
+    accentColor: "#D97706",
+    thumbnail: "/projects/notakpmb.png",
+    image: "/projects/notakpmb.png",
     status: "Active",
     year: "2025",
     tier: "production",
@@ -197,6 +249,11 @@ export const projects: {
     description:
       "React Native (Expo) app reimagining calorie tracking. Type food names, AI looks up calories via Tavily Search API. Multi-food breakdown, cited sources, daily goal tracking.",
     stack: ["React Native", "Expo", "TypeScript", "Tavily API"],
+    priority: "experiment",
+    layout: "quarter",
+    presentation: "iphone",
+    imageFocus: "phone",
+    accentColor: "#EC4899",
     status: "In Development",
     year: "2025",
     github: "https://github.com/azfardns/Sari.git",
@@ -207,8 +264,13 @@ export const projects: {
     name: "Jumpa",
     punchline: "AI-powered lost & found matcher.",
     description:
-      "Next.js web app using GPT-4o-mini to reconnect people with lost items across 5 dimensions (category, location, time, appearance, details). AI-powered ownership verification, in-app chat, interactive map.",
+      "Next.js web app using GPT-4o-mini to reconnect people with lost items across 5 dimensions (category, location, time, appearance, details).",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase", "OpenAI"],
+    priority: "experiment",
+    layout: "quarter",
+    presentation: "browser",
+    imageFocus: "hero",
+    accentColor: "#EF4444",
     status: "Hackathon Project",
     year: "2024",
     github: "https://github.com/azfardns/ai-lost-found-community-matcher.git",
