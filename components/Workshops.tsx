@@ -17,7 +17,7 @@ export default function Workshops() {
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-4">
             I also teach.
           </h2>
-          <p className="text-sm text-muted mb-14 max-w-lg">
+          <p className="text-sm text-muted mb-12 md:mb-16 max-w-lg">
             Workshops and talks I&apos;ve given. Want me at your next event? Send me a message.
           </p>
         </Reveal>
@@ -36,10 +36,10 @@ export default function Workshops() {
                       <Image src={session.poster} alt={session.title} width={800} height={1000} className="w-full h-auto" />
                     </button>
                   )}
-                  <div className="flex-1 flex flex-col justify-center">
-                    <p className="text-xs text-muted mb-2">{session.date}</p>
-                    <h3 className="text-lg font-bold text-ink mb-2">{session.title}</h3>
-                    <p className="text-sm text-muted leading-relaxed mb-4">{session.description}</p>
+                  <div className="flex-1 flex flex-col justify-center gap-3">
+                    <p className="text-xs text-muted">{session.date}</p>
+                    <h3 className="text-lg font-bold text-ink">{session.title}</h3>
+                    <p className="text-sm text-muted leading-relaxed">{session.description}</p>
                     <a href={waLink} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-coral hover:text-ink underline underline-offset-2">
                       Invite me for your event
                     </a>

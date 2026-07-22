@@ -10,7 +10,7 @@ const navLinks = [
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col bg-white pt-20">
-      <header className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-5 px-6 md:px-12 lg:px-16 bg-white border-b border-[#e2e2e2]">
+      <header className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-5 px-6 md:px-12 lg:px-16 bg-white">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <a href="#" className="text-sm font-bold tracking-tight text-ink shrink-0">
             AZFAR DANISH
@@ -53,7 +53,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="md:w-[45%] mt-10 md:mt-0 relative">
+        <div className="md:w-[40%] mt-10 md:mt-0 relative">
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none" />
           <Image
             src="/hero_image.png"
             alt="Azfar"

@@ -55,7 +55,7 @@ export default function Contact() {
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">
             Let&apos;s build something.
           </h2>
-          <p className="text-sm text-white/60 mb-14 max-w-md">
+          <p className="text-sm text-white/60 mb-12 md:mb-16 max-w-md">
             Fill in the form or reach out directly. I reply within 24 hours.
           </p>
         </Reveal>
@@ -100,16 +100,16 @@ export default function Contact() {
                 <input type="text" name="website" value={form.website} onChange={handleChange} tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
                 <div className="space-y-px">
                   <input name="name" type="text" placeholder="Your name" value={form.name} onChange={handleChange} disabled={status === "loading"}
-                    className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50" />
+                    className="w-full bg-white/5 border border-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50" />
                   {errors.name && <p className="text-xs text-red-400 px-1">✗ {errors.name}</p>}
                   <input name="email" type="email" placeholder="you@example.com" value={form.email} onChange={handleChange} disabled={status === "loading"}
-                    className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50" />
+                    className="w-full bg-white/5 border border-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50" />
                   {errors.email && <p className="text-xs text-red-400 px-1">✗ {errors.email}</p>}
                   <input name="subject" type="text" placeholder="What's this about?" value={form.subject} onChange={handleChange} disabled={status === "loading"}
-                    className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50" />
+                    className="w-full bg-white/5 border border-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50" />
                   {errors.subject && <p className="text-xs text-red-400 px-1">✗ {errors.subject}</p>}
                   <textarea name="message" value={form.message} onChange={handleChange} disabled={status === "loading"} rows={5} placeholder="Tell me about your project..."
-                    className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50 resize-none" />
+                    className="w-full bg-white/5 border border-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-blue transition-colors disabled:opacity-50 resize-none" />
                   <div className="flex justify-between px-1 pt-1">
                     {errors.message ? <p className="text-xs text-red-400">✗ {errors.message}</p> : <span />}
                     <span className={`text-xs ${charsLeft < 200 ? "text-red-400" : "text-white/40"}`}>{charsLeft.toLocaleString()} chars</span>

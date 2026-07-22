@@ -10,7 +10,7 @@ export default function Testimonials() {
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">
             Real results from a real project
           </h2>
-          <p className="text-sm text-white/70 mb-14 max-w-lg">
+          <p className="text-sm text-white/70 mb-12 md:mb-16 max-w-lg">
             Not a generic testimonial — here&apos;s what happened when a Malaysian business 
             replaced their WordPress site with a Next.js build.
           </p>

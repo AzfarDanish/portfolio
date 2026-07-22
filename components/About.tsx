@@ -8,7 +8,7 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
           <Reveal variant="left">
             <div>
-              <div className="mb-10">
+              <div className="mb-12 md:mb-16">
                 <div className="relative w-48 h-60 overflow-hidden">
                   <Image src="/photo.png" alt="Azfar" fill sizes="192px" className="object-cover object-top" />
                 </div>

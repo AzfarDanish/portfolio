@@ -56,7 +56,7 @@ export default function Projects() {
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">
             Shipped and running
           </h2>
-          <p className="text-sm text-muted mb-14">
+          <p className="text-sm text-muted mb-12 md:mb-16">
             {projects.length} projects. Click any to preview.
           </p>
         </Reveal>

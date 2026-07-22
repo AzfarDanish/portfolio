@@ -9,7 +9,7 @@ export default function Skills() {
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-4 max-w-2xl">
             What I use to build your project.
           </h2>
-          <p className="text-sm text-white/60 mb-14 max-w-lg">
+          <p className="text-sm text-white/60 mb-12 md:mb-16 max-w-lg">
             Modern tools, no bloat. If your stack isn&apos;t here, just ask — 
             I pick up new tools fast.
           </p>
