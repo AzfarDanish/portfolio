@@ -9,8 +9,8 @@ const navLinks = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col bg-white overflow-hidden pt-20">
-      <header className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-5 px-6 md:px-12 lg:px-16 bg-white/70 backdrop-blur-xl">
+    <section className="relative min-h-screen flex flex-col bg-white pt-20">
+      <header className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-5 px-6 md:px-12 lg:px-16 bg-white border-b border-[#e2e2e2]">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <a href="#" className="text-sm font-bold tracking-tight text-ink shrink-0">
             AZFAR DANISH
@@ -53,7 +53,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="md:w-[55%] mt-10 md:mt-0 relative">
+        <div className="md:w-[45%] mt-10 md:mt-0 relative">
           <Image
             src="/hero_image.png"
             alt="Azfar"
@@ -63,6 +63,14 @@ export default function Hero() {
             priority
           />
         </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span className="text-[10px] text-muted tracking-widest uppercase">Scroll</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 6l4 4 4-4" stroke="#6b6b6b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </div>
     </section>
   );
