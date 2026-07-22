@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Azfar — CS Undergraduate & Builder",
+  title: "Azfar — Build modern websites for Malaysian businesses",
   description:
-    "Computer Science undergraduate based in Malaysia. Building real software beyond academic contexts.",
+    "I build fast, modern websites for Malaysian businesses. Next.js, TypeScript, Tailwind CSS. 9 projects shipped. Available for freelance.",
   openGraph: {
-    title: "Azfar — CS Undergraduate & Builder",
+    title: "Azfar — Build modern websites for Malaysian businesses",
     description:
-      "CS undergrad building production-quality software and AI systems in Malaysia.",
+      "Fast, modern websites built with Next.js and TypeScript. Malaysian-based. 9 projects shipped.",
     type: "website",
   },
 };

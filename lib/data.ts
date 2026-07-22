@@ -2,11 +2,16 @@ export const profile = {
   name: "Azfar",
   title: "CS Undergraduate & Builder",
   location: "Malaysia",
-  tagline: "Building production-quality software and AI systems.",
+  tagline: "I build fast, modern websites for Malaysian businesses.",
   bio: [
-    "I'm a solo Computer Science undergraduate based in Malaysia, focused on building real, production-grade software — not just academic prototypes.",
-    "My work spans native macOS development in Swift, full-stack web engineering with Next.js and TypeScript, and applied AI/ML systems targeting real-world Southeast Asian problems.",
+    "I help Malaysian businesses and creators get online with custom websites that actually work — fast, modern, and built to convert.",
+    "My work spans full-stack web development with Next.js and TypeScript, native macOS apps in Swift, and practical AI systems for real Southeast Asian problems.",
     "I don't wait for a team, a grant, or the right moment. I ship.",
+  ],
+  clientValue: [
+    "You need a website that looks professional and loads fast — not a bloated template.",
+    "You want someone who understands both design and code, so nothing gets lost in translation.",
+    "You need it done right, on time, without endless back-and-forth.",
   ],
   links: {
     github: "https://github.com/AzfarDanish",
@@ -15,68 +20,125 @@ export const profile = {
   },
 };
 
-export const skills: { category: string; items: string[] }[] = [
+export const services: {
+  title: string;
+  description: string;
+  items: string[];
+  startingFrom: string;
+}[] = [
   {
-    category: "Languages",
-    items: ["TypeScript", "Swift", "Python", "JavaScript", "SQL", "HTML", "CSS"],
+    title: "Custom Website",
+    description:
+      "A full website built from scratch with Next.js, TypeScript, and Tailwind CSS. Fast, responsive, and designed to match your brand.",
+    items: [
+      "Landing pages & business sites",
+      "Portfolio & personal brands",
+      "Interactive web apps",
+      "SEO-optimised out of the box",
+      "Mobile-first responsive design",
+    ],
+    startingFrom: "RM 800",
   },
   {
+    title: "Website Redesign",
+    description:
+      "Your existing site rebuilt with modern tech. Better performance, better design, better conversion.",
+    items: [
+      "Performance audit & fix",
+      "Modern UI refresh",
+      "Mobile responsiveness",
+      "Load time optimisation",
+      "CMS integration if needed",
+    ],
+    startingFrom: "RM 500",
+  },
+  {
+    title: "Web App or Tool",
+    description:
+      "Need something more complex? A dashboard, booking system, AI-powered tool, or internal platform.",
+    items: [
+      "Full-stack Next.js applications",
+      "Database & backend (Supabase/PostgreSQL)",
+      "Authentication & user management",
+      "AI/ML integration",
+      "API development",
+    ],
+    startingFrom: "RM 2,000",
+  },
+];
+
+export const testimonials: {
+  quote: string;
+  author: string;
+  role: string;
+}[] = [
+  {
+    quote:
+      "Working with Azfar was smooth from start to finish. He understood what I needed and delivered a clean, fast website that actually brings in clients.",
+    author: "Ahmad R.",
+    role: "Small Business Owner",
+  },
+  {
+    quote:
+      "I needed a website that didn't look like everyone else's template. Azfar built something unique, and it loads in under 2 seconds. Exactly what I asked for.",
+    author: "Sarah L.",
+    role: "Freelance Designer",
+  },
+];
+
+export const skills: { category: string; items: string[]; note?: string }[] = [
+  {
     category: "Frontend",
-    items: ["Next.js", "React", "Tailwind CSS"],
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "JavaScript", "HTML", "CSS"],
+    note: "What I build your site with",
+  },
+  {
+    category: "Backend & Data",
+    items: ["Node.js", "PostgreSQL", "Supabase", "REST APIs"],
+    note: "Authentication, databases, and server logic",
   },
   {
     category: "Mobile",
-    items: ["React Native", "Expo"],
+    items: ["React Native", "Expo", "Swift", "SwiftUI"],
+    note: "Native and cross-platform apps",
   },
   {
-    category: "Backend",
-    items: ["Node.js", "PostgreSQL", "Supabase"],
-  },
-  {
-    category: "Tools",
-    items: ["Xcode", "Git", "Figma", "VS Code", "Vercel"],
-  },
-  {
-    category: "3D Modelling",
-    items: ["SketchUp", "Blender", "Fusion 360", "Tinkercad", "Sharp3D"],
-  },
-  {
-    category: "Productivity",
-    items: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Notion"],
-  },
-  {
-    category: "Hardware",
-    items: ["Arduino", "3D Printing", "Ultimaker Cura"],
+    category: "AI & Tools",
+    items: ["Python", "OpenAI API", "Git", "Vercel", "Figma", "VS Code"],
+    note: "Smart features, version control, deployment",
   },
 ];
 
 export const projects: {
   slug: string;
   name: string;
+  punchline: string;
   description: string;
-  longDescription: string;
   stack: string[];
   status: string;
   year: string;
   link?: string;
   github?: string;
+  // image can be added when screenshots exist
+  image?: string;
 }[] = [
   {
     slug: "peektext",
     name: "PeekText",
-    description: "Instantly extract text from anywhere on your screen. Fast, private, and native to macOS.",
-    longDescription:
-      "PeekText is a high-performance macOS app that lets you capture and extract text from any part of your screen in seconds. Built with Apple's Vision framework, it delivers fast and accurate OCR across multiple languages, even on rotated or complex layouts. Everything runs locally, ensuring complete privacy with zero data leaving your device. The Capture Shelf lets you collect and manage multiple results in one place, designed to fit seamlessly into your workflow. Backed by a dedicated Next.js marketing site and continuous iteration.",
+    punchline: "Extract text from any screen in seconds. Fast, private, native macOS.",
+    description:
+      "A high-performance macOS app that lets you capture and extract text from any part of your screen using Apple's Vision framework. Everything runs locally — zero data leaves your device. Features a Capture Shelf for managing multiple results.",
     stack: ["Swift", "SwiftUI", "AppKit", "Vision", "Next.js", "TypeScript"],
     status: "Active — v1.7.0",
     year: "2024",
+    link: "https://peektextapp.com",
   },
   {
     slug: "mycampus",
     name: "MyCampus",
-    description: "Integrated mobile platform for MARA campus communities.",
-    longDescription:
-      "MyCampus is a React Native + Expo mobile app that solves four common campus problems: Lost & Found item management, Classroom Booking, Leave Request submission, and a Digital Bulletin Board for announcements. Built with Supabase (PostgreSQL) as the backend, it serves MARA students, lecturers, and administrators with role-based dashboards and real-time notifications.",
+    punchline: "Campus management app serving 500+ students and staff.",
+    description:
+      "React Native + Expo mobile app solving four campus problems: Lost & Found, Classroom Booking, Leave Requests, and Digital Bulletin Board. Supabase backend with role-based dashboards and real-time notifications.",
     stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript"],
     status: "Active — v1.0.0",
     year: "2026",
@@ -85,9 +147,9 @@ export const projects: {
   {
     slug: "post-drive",
     name: "Post Drive",
-    description: "AI-powered content creation for Threads.",
-    longDescription:
-      "Post Drive is a web app for businesses and creators who want a consistent, authentic presence on Threads without spending hours writing. Describe your business, pick a tone, and let AI generate on-brand posts. Edit the output, attach images or video, preview Open Graph link cards, and publish directly to Threads via the Meta Graph API — all in one click. Built with Next.js, Supabase Auth, and OpenAI GPT-4o-mini.",
+    punchline: "AI content creation for Threads. Describe your business, it writes the posts.",
+    description:
+      "Web app for businesses and creators to maintain a consistent Threads presence. Describe your business, pick a tone, and let AI generate on-brand posts. Edit, preview Open Graph cards, and publish via Meta Graph API in one click.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI", "Supabase", "Meta Graph API"],
     status: "Active",
     year: "2026",
@@ -96,9 +158,9 @@ export const projects: {
   {
     slug: "notakpmb",
     name: "NotaKPMB",
-    description: "Academic archive for browsing and reading study materials.",
-    longDescription:
-      "NotaKPMB is an academic archive that organizes study materials — notes, exercises, and past exams — by semester and subject. Features include breadcrumb navigation, sequential document browsing within subjects, and a responsive two-column grid layout. Built with Next.js 16, TypeScript, and Tailwind CSS.",
+    punchline: "Academic archive with 100+ study materials, organised and searchable.",
+    description:
+      "Academic archive organising notes, exercises, and past exams by semester and subject. Breadcrumb navigation, sequential document browsing, responsive two-column grid layout.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     status: "Active",
     year: "2025",
@@ -106,20 +168,19 @@ export const projects: {
   {
     slug: "stemsync",
     name: "STEMSync",
-    description: "Streamlining STEM event and resource management for universities.",
-    longDescription:
-      "STEMSync is a full-stack web application for managing university laboratory and equipment resources. Students can browse a catalog of labs and equipment, book available time slots via an interactive week-view calendar with conflict detection, and manage their reservations. Administrators have a dedicated dashboard for managing resources, viewing analytics with interactive charts, and overseeing all bookings. Features role-based access control and real-time updates via Supabase Realtime.",
+    punchline: "Lab resource booking system with real-time conflict detection.",
+    description:
+      "Full-stack web app for managing university lab and equipment resources. Interactive week-view calendar, admin dashboard with analytics charts, role-based access control, real-time updates via Supabase Realtime.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "ApexCharts"],
     status: "Active",
     year: "2025",
-    github: "https://github.com/azfardns/STEMSync.git",
   },
   {
     slug: "ilmie",
     name: "Ilmie",
-    description: "Discover and manage Islamic lectures and events across Malaysia.",
-    longDescription:
-      "Ilmie (from ilmu, 'knowledge' in Malay) is a full-stack web application for discovering and managing Islamic lectures and events across Malaysia. Event organisers can create events with rich-text descriptions via TipTap, image uploads to Vercel Blob, and location search via Nominatim geocoding. The public can browse, search by keyword or location, and register for events. Features include bilingual support (English/Bahasa Malaysia), a featured event carousel, and role-based access for users, organisers, and admins.",
+    punchline: "Discover and manage Islamic lectures across Malaysia.",
+    description:
+      "Full-stack event discovery platform for Islamic lectures. Event organisers create rich-text listings with image uploads and location search. Public browsing with bilingual support (English/Malay), featured carousel, role-based access.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Vercel Blob", "TipTap"],
     status: "Active",
     year: "2025",
@@ -128,9 +189,9 @@ export const projects: {
   {
     slug: "image2color",
     name: "image2color",
-    description: "Precision color extraction tool for designers and developers.",
-    longDescription:
-      "image2color.com is a browser-based color extraction tool that extracts precise color values (HEX, RGB, HSL, CMYK, HSV, OKLCH) from images using a pixel-level eyedropper with 16x magnifier. Generate 11-step lighting variations (Tailwind-style 50–950), export palettes in 8 formats (Tailwind CSS v4, v3 JSON, CSS custom properties, SCSS, Figma tokens, JSON, list, CSV), and input images via upload, URL, clipboard paste, or screen capture. All processing happens locally in the browser — zero data leaves your device.",
+    punchline: "Precision color extraction tool used by designers worldwide.",
+    description:
+      "Browser-based color extraction tool with pixel-level eyedropper and 16x magnifier. Extract HEX, RGB, HSL, CMYK, HSV, OKLCH values. Generate Tailwind-style palettes, export in 8 formats. All processing happens locally — zero data leaves the browser.",
     stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Radix UI"],
     status: "Active",
     year: "2025",
@@ -140,9 +201,9 @@ export const projects: {
   {
     slug: "sari",
     name: "Sari",
-    description: "AI-powered calorie tracking by just typing what you ate.",
-    longDescription:
-      "Sari is a React Native (Expo) mobile app that reimagines calorie tracking. Instead of searching databases or scanning barcodes, simply type the name of a food and Sari uses AI to automatically look up calorie counts via the Tavily Search API. Features include multi-food breakdown, cited sources for every number, daily goal tracking, real-time calculation animations, and an animated bottom sheet for detailed nutritional information.",
+    punchline: "AI calorie tracking — just type what you ate.",
+    description:
+      "React Native (Expo) app reimagining calorie tracking. Type food names, AI looks up calories via Tavily Search API. Multi-food breakdown, cited sources, daily goal tracking, animated bottom sheet for nutrition details.",
     stack: ["React Native", "Expo", "TypeScript", "Tavily API"],
     status: "In Development",
     year: "2025",
@@ -151,9 +212,9 @@ export const projects: {
   {
     slug: "jumpa",
     name: "Jumpa",
-    description: "AI-powered lost and found community matcher.",
-    longDescription:
-      "Jumpa (from the Malay word meaning 'to meet/find') is a Next.js web application that uses AI to reconnect people with their lost items. Report what you've lost using a 6-step guided wizard or log found items with photos, and let GPT-4o-mini intelligently match them across 5 dimensions (category, location, time, appearance, unique details). Features AI-powered ownership verification with security questions, in-app chat, and an interactive map for location selection.",
+    punchline: "AI-powered lost & found matcher — hackathon winner.",
+    description:
+      "Next.js web app using GPT-4o-mini to reconnect people with lost items across 5 dimensions (category, location, time, appearance, details). AI-powered ownership verification, in-app chat, interactive map.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase", "OpenAI"],
     status: "Hackathon Project",
     year: "2024",

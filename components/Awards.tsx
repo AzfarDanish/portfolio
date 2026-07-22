@@ -1,47 +1,27 @@
 import { awards } from "@/lib/data";
+import Reveal from "./Reveal";
 
 export default function Awards() {
   return (
-    <section id="awards" className="py-20 md:py-28 px-6 md:px-12 lg:px-16 w-full">
-      {/* Section header */}
-      <div className="flex items-center gap-4 mb-16">
-        <span className="font-mono text-xs text-muted tracking-widest uppercase">
-          $ cat ~/achievements.log
-        </span>
-        <div className="h-px flex-1 bg-[#e2e2e2]" />
-      </div>
-
-      <div className="font-mono text-xs text-muted mb-6">
-        {`> ${awards.length} records found`}
-      </div>
-
-      <div className="space-y-0 border-t border-[#e2e2e2]">
-        {awards.map((award, i) => (
-          <div
-            key={i}
-            className="flex flex-col md:grid md:grid-cols-[auto_1fr_auto] gap-1 md:gap-4 py-5 border-b border-[#e2e2e2] group hover:bg-[#f0efeb] transition-colors px-0"
-          >
-            {/* Date column */}
-            <div className="font-mono text-[0.6875rem] text-muted md:pt-0.5 md:w-16 shrink-0">
-              {award.year}
-            </div>
-
-            {/* Title and event */}
-            <div className="min-w-0">
-              <p className="font-mono text-sm text-ink leading-snug mb-1">
-                {award.title}
-              </p>
-              <p className="font-mono text-[0.6875rem] text-muted">
-                {award.event}
-              </p>
-            </div>
-
-            {/* Result */}
-            <div className="font-mono text-[0.6875rem] text-muted flex items-start md:justify-end">
-              {award.result}
-            </div>
+    <section id="awards" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-[#f8fafc]">
+      <div className="max-w-6xl mx-auto">
+        <Reveal>
+          <p className="text-sm text-blue font-bold mb-4 tracking-wide">Competition results</p>
+          <div className="divide-y divide-[#e2e2e2]">
+            {awards.map((award, i) => (
+              <div key={i} className="flex flex-col md:flex-row md:items-center gap-2 md:gap-8 py-5">
+                <span className="text-sm font-bold text-blue w-12 shrink-0">{award.year}</span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-bold text-ink">{award.title}</p>
+                  <p className="text-xs text-muted mt-0.5">{award.event}</p>
+                </div>
+                <span className="text-xs font-bold text-ink bg-white border border-[#e2e2e2] px-3 py-1 shrink-0 self-start md:self-center">
+                  {award.result}
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
+        </Reveal>
       </div>
     </section>
   );

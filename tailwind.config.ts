@@ -17,25 +17,28 @@ const config: Config = {
       "3xl": ["2rem", { lineHeight: "2.25rem" }],
       "4xl": ["2.4375rem", { lineHeight: "2.5rem" }],
       "5xl": ["3.25rem", { lineHeight: "1" }],
+      "6xl": ["4rem", { lineHeight: "1" }],
+      "7xl": ["5rem", { lineHeight: "1" }],
     },
     extend: {
       fontFamily: {
-        mono: ["'JetBrains Mono'", "monospace"],
         sans: ["'DM Sans'", "sans-serif"],
       },
       colors: {
-        paper: "#f7f6f2",
         ink: "#0f0f0f",
+        navy: "#0f172a",
+        slate: "#1e293b",
+        blue: "#2563eb",
+        emerald: "#059669",
+        amber: "#d97706",
+        coral: "#e11d48",
         muted: "#6b6b6b",
-        accent: "#1a1aff",
         border: "#e2e2e2",
-        tag: "#efefef",
       },
       animation: {
         "fade-up": "fadeUp 0.6s ease forwards",
         "blink": "blink 1s step-end infinite",
         "slide-up": "slideUp 0.4s ease forwards",
-        "pulse-slow": "pulse 3s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
@@ -49,10 +52,6 @@ const config: Config = {
         slideUp: {
           "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        pulse: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.5" },
         },
       },
     },

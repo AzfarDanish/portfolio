@@ -1,121 +1,78 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { profile } from "@/lib/data";
 
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Work", href: "#work" },
-  { label: "Awards", href: "#awards" },
-  { label: "Workshops", href: "#workshops" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Hero() {
-  const [active, setActive] = useState("");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = [...navLinks.map((l) => l.href.replace("#", "")), "contact"];
-      for (const id of sections.reverse()) {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 100) {
-          setActive(id);
-          break;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <section className="relative min-h-screen flex flex-col bg-paper overflow-hidden">
-      <header className="relative z-10 pt-6 md:pt-12 lg:pt-16 px-6 md:px-12 lg:px-16">
-        <div className="flex items-center justify-between">
-          <a href="#" className="font-mono text-sm font-medium tracking-tight text-ink transition-colors shrink-0">
+    <section className="relative min-h-screen flex flex-col bg-white overflow-hidden">
+      {/* Nav */}
+      <header className="relative z-10 pt-6 md:pt-10 px-6 md:px-12 lg:px-16">
+        <div className="flex items-center justify-between max-w-6xl mx-auto">
+          <a href="#" className="text-sm font-bold tracking-tight text-ink shrink-0">
             AZFAR DANISH
           </a>
-          <nav className="md:hidden flex items-center gap-4 overflow-x-auto no-scrollbar ml-6">
-            {navLinks.map((link) => {
-              const id = link.href.replace("#", "");
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="font-mono text-xs tracking-wide whitespace-nowrap text-muted hover:text-ink transition-colors"
-                >
-                  {link.label.toUpperCase()}
-                </a>
-              );
-            })}
+          <nav className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="text-xs tracking-wide text-muted hover:text-ink transition-colors font-medium">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <div className="hidden md:block w-[45vw] lg:w-[50vw] shrink-0">
-            <nav className="flex justify-between">
-              {navLinks.map((link) => {
-                const id = link.href.replace("#", "");
-                return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="font-mono text-xs tracking-wide whitespace-nowrap text-muted hover:text-ink transition-colors"
-                >
-                  {link.label.toUpperCase()}
-                </a>
-              );
-            })}
-            </nav>
-            </div>
+          <a href="#contact" className="text-xs font-medium text-white bg-blue px-5 py-2 hover:bg-navy transition-colors hidden md:inline-block">
+            Get a website
+          </a>
+          <div className="md:hidden flex items-center gap-4 overflow-x-auto no-scrollbar">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="text-xs tracking-wide whitespace-nowrap text-muted hover:text-ink transition-colors">
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
       </header>
 
-      <div className="flex-1 flex flex-col md:flex-row px-6 md:px-12 lg:px-16 pb-6 md:pb-12 lg:pb-16">
-        <div className="flex flex-col flex-1 max-w-lg self-stretch justify-between">
-          <div />
-
-          <a
-            href="#contact"
-            className="font-mono text-xs tracking-wide text-muted transition-colors"
-          >
-            <span className="border-b border-ink inline-flex items-center gap-2 pb-0.5">
-              <svg width="20" height="12" viewBox="0 0 20 12" fill="none" className="text-muted">
-                <path d="M0 6h16M12 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      {/* Hero content */}
+      <div className="flex-1 flex flex-col md:flex-row items-center max-w-6xl mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-0">
+        <div className="flex-1 z-10">
+          <p className="text-xs font-bold text-muted tracking-widest mb-4">
+            MALAYSIA-BASED — NEXT.JS + TYPESCRIPT
+          </p>
+          <h1 className="text-5xl md:text-7xl font-bold leading-[0.95] text-ink mb-6 max-w-lg">
+            I make websites that pay for themselves.
+          </h1>
+          <p className="text-base text-muted leading-relaxed mb-8 max-w-md">
+            I build fast, conversion-focused websites for Malaysian businesses.
+            9 projects shipped. Every site built with Next.js and TypeScript.
+          </p>
+          <div className="flex gap-3">
+            <a href="#projects" className="inline-flex items-center gap-2 bg-ink text-white px-6 py-3 text-sm font-medium hover:bg-blue transition-colors">
+              See my work
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              CONTACT
-            </span>
-          </a>
-
-          <div>
-            <p className="font-mono text-sm text-ink mb-2 tracking-wide">
-              LOREM IPSUM DOLOR SIT AMET
-            </p>
-            <p className="font-mono text-xs text-muted leading-relaxed">
-              lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. excepteur sint occaecat cupidatat non proident.
-            </p>
+            </a>
+            <a href="#contact" className="inline-flex items-center gap-2 border border-[#e2e2e2] text-ink px-6 py-3 text-sm font-medium hover:bg-emerald hover:text-white hover:border-emerald transition-colors">
+              Get a quote
+            </a>
           </div>
+          <p className="text-xs text-muted/50 mt-4">
+            Inquiries respond within 24 hours • Malaysia-based, remote-friendly
+          </p>
         </div>
 
-        <div className="md:hidden w-full mt-6 relative">
+        <div className="md:w-[45%] mt-10 md:mt-0 relative">
           <Image
             src="/hero_image.png"
-            alt={profile.name}
+            alt="Azfar"
             width={1448}
             height={1086}
-            className="w-full h-auto"
+            className="w-full h-auto relative z-10"
             priority
-          />
-        </div>
-
-        <div className="hidden md:block relative w-[45vw] lg:w-[50vw] shrink-0 md:ml-auto mt-12 lg:mt-16">
-          <Image
-            src="/hero_image.png"
-            alt={profile.name}
-            fill
-            className="object-cover object-center"
-            priority
-            sizes="(max-width: 1024px) 45vw, 50vw"
           />
         </div>
       </div>
