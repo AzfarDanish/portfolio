@@ -1,71 +1,106 @@
 import Image from "next/image";
-import Reveal from "./Reveal";
+import { profile } from "@/lib/data";
+
+const facts = [
+  { label: "Based in", value: "Malaysia" },
+  { label: "Focus", value: "Web, mobile, desktop" },
+  { label: "Approach", value: "Build it properly, ship it" },
+];
 
 export default function About() {
   return (
-    <section id="about" className="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-navy text-white scroll-mt-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
-          <Reveal variant="left">
-            <div>
-              <div className="mb-12 md:mb-16">
-                <div className="relative w-48 h-60 overflow-hidden">
-                  <Image src="/photo.png" alt="Azfar" fill sizes="192px" className="object-cover object-top" />
-                </div>
-              </div>
-              <p className="text-sm text-blue-300 font-bold tracking-widest mb-4 uppercase">
-                Malaysia — Next.js + TypeScript
-              </p>
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-                I deliver on time, on budget.
-              </h2>
-              <div className="space-y-4">
-                <p className="text-sm md:text-base text-white/70 leading-relaxed">
-                  I build real software — macOS apps in Swift, full-stack web with Next.js, 
-                  and applied AI for Southeast Asian problems. No page builders, no bloated templates.
-                </p>
-                <p className="text-sm md:text-base text-white/70 leading-relaxed">
-                  Every project has a fixed timeline and clear milestones. 
-                  You get a website that loads fast and converts visitors — on time and on budget.
-                </p>
-              </div>
+    <section id="about" className="bg-paper text-ink py-20 md:py-28 lg:py-32 px-6 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-[1600px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Photo */}
+          <div className="lg:col-span-5 scroll-clip">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#DADAD5]">
+              <Image
+                src="/photo.png"
+                alt="Azfar Danish"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-top grayscale hover:grayscale-0 transition-[filter] duration-700 ease-out"
+              />
             </div>
-          </Reveal>
+            <div className="mt-4 flex items-center justify-between gap-4 text-[0.6875rem] tracking-[0.16em] uppercase text-[#666]">
+              <span>Azfar Danish</span>
+              <span>Malaysia</span>
+            </div>
+          </div>
 
-          <Reveal variant="right">
-            <div>
-              <div className="mb-8">
-                <p className="text-sm font-bold text-white mb-4 tracking-wide">Stats</p>
-                <div className="grid grid-cols-3 gap-px bg-white/10">
-                  {[
-                    { n: "9", label: "Projects shipped" },
-                    { n: "2024", label: "First shipped" },
-                    { n: "✓", label: "Available now" },
-                  ].map((stat) => (
-                    <div key={stat.label} className="bg-navy p-5 text-center">
-                      <p className="text-2xl md:text-3xl font-bold text-blue">{stat.n}</p>
-                      <p className="text-[0.625rem] text-white/50 mt-1 tracking-wider uppercase">{stat.label}</p>
+          {/* Text */}
+          <div className="lg:col-span-7 lg:pt-4">
+            <div className="scroll-reveal">
+              <p className="text-[0.6875rem] tracking-[0.22em] uppercase text-[#666] mb-6 flex items-center gap-4">
+                <span className="inline-block h-[1px] w-8 bg-ink shrink-0" />
+                About
+              </p>
+            </div>
+
+            <div className="scroll-reveal">
+              <h2 className="font-display text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.95] tracking-[-0.01em] uppercase max-w-[900px]">
+                I build things
+                <br />
+                people can use.
+              </h2>
+            </div>
+
+            <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
+              <div className="md:col-span-7 scroll-reveal">
+                <p className="text-[1rem] md:text-[1.0625rem] leading-[1.85] text-[#3E3E3C]">
+                  {profile.intro}
+                </p>
+                <p className="mt-5 text-[1rem] md:text-[1.0625rem] leading-[1.85] text-[#3E3E3C]">
+                  From campus platforms to native macOS tools, I enjoy the full journey: shaping the idea, building it well, and getting it into people&apos;s hands.
+                </p>
+              </div>
+
+              <div className="md:col-span-5 scroll-reveal">
+                <dl className="space-y-0">
+                  {facts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="border-t border-[#D4D4CF] py-4 flex items-baseline justify-between gap-6"
+                    >
+                      <dt className="text-[0.6875rem] tracking-[0.16em] uppercase text-[#666] shrink-0">
+                        {fact.label}
+                      </dt>
+                      <dd className="text-sm text-ink text-right">{fact.value}</dd>
                     </div>
                   ))}
-                </div>
-              </div>
-
-              <div className="border-l-2 border-blue pl-5 space-y-5">
-                <div>
-                  <p className="text-sm font-bold text-white">Full-stack web</p>
-                  <p className="text-sm text-white/60">Next.js, TypeScript, Tailwind, Supabase</p>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white">Native macOS</p>
-                  <p className="text-sm text-white/60">Swift, SwiftUI, AppKit, Vision framework</p>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white">AI integration</p>
-                  <p className="text-sm text-white/60">OpenAI, custom pipelines, practical tools</p>
-                </div>
+                  <div className="border-t border-[#D4D4CF]" />
+                </dl>
               </div>
             </div>
-          </Reveal>
+
+            <div className="mt-12 md:mt-16 scroll-reveal">
+              <p className="text-[0.6875rem] tracking-[0.22em] uppercase text-[#666] mb-5">
+                What I work with
+              </p>
+              <div className="flex flex-wrap gap-x-3 gap-y-3">
+                {[
+                  "Next.js",
+                  "React",
+                  "TypeScript",
+                  "Swift",
+                  "React Native",
+                  "Supabase",
+                  "PostgreSQL",
+                  "Python",
+                  "Tailwind CSS",
+                  "OpenAI API",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="border border-[#CFCFCA] px-4 py-2 text-[0.8125rem] text-[#2A2A28] tracking-wide"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

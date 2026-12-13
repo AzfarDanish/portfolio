@@ -1,54 +1,56 @@
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import About from "@/components/About";
-import Services from "@/components/Services";
-import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
-import Testimonials from "@/components/Testimonials";
+import Skills from "@/components/Skills";
 import Awards from "@/components/Awards";
-import Workshops from "@/components/Workshops";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import SectionDivider from "@/components/SectionDivider";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-ink">
+      <Header />
       <Hero />
-
-      {/* Hero → About */}
-      <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="organic-wave" />
+      <Marquee
+        items={[
+          "Web",
+          "Mobile",
+          "Desktop",
+          "Next.js",
+          "Swift",
+          "React Native",
+          "TypeScript",
+          "AI",
+          "Supabase",
+        ]}
+        className="bg-lime text-ink py-4 md:py-5 border-y border-lime"
+        itemClassName="font-display text-[1.25rem] md:text-[1.75rem] uppercase tracking-[0.04em] leading-none px-1"
+        separator="/"
+      />
       <About />
-
-      {/* About → Services */}
-      <SectionDivider prevBg="#0f172a" nextBg="#ffffff" type="organic-wave-up" />
-      <Services />
-
-      {/* Services → Skills */}
-      <SectionDivider prevBg="#ffffff" nextBg="#1e293b" type="organic-angle" />
-      <Skills />
-
-      {/* Skills → Projects */}
-      <SectionDivider prevBg="#1e293b" nextBg="#ffffff" type="mountains" height={90} />
       <Projects />
-
-      {/* Projects → Testimonials */}
-      <SectionDivider prevBg="#ffffff" nextBg="#2563eb" type="organic-layered-invert" />
-      <Testimonials />
-
-      {/* Testimonials → Awards */}
-      <SectionDivider prevBg="#2563eb" nextBg="#f8fafc" type="organic-layered" />
+      <Skills />
       <Awards />
-
-      {/* Awards → Workshops — skipped (secondary sections) */}
-
-      <Workshops />
-
-      {/* Workshops → Contact — above contact, below "I also teach" */}
-      <SectionDivider prevBg="#ffffff" nextBg="#0f172a" type="steps" height={90} />
+      <Marquee
+        items={[
+          "Build",
+          "Ship",
+          "Learn",
+          "Repeat",
+          "Build",
+          "Ship",
+          "Learn",
+          "Repeat",
+        ]}
+        reverse
+        className="bg-paper text-ink py-4 md:py-5 border-y border-[#D9D9D4]"
+        itemClassName="font-display text-[1.25rem] md:text-[1.75rem] uppercase tracking-[0.04em] leading-none px-1"
+        separator="/"
+        speed="slow"
+      />
       <Contact />
-
-      {/* Contact → Footer */}
-      <SectionDivider prevBg="#0f172a" nextBg="#000000" type="organic-arch" />
       <Footer />
     </main>
   );

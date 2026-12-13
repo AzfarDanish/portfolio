@@ -1,138 +1,149 @@
 "use client";
 
 import { projects } from "@/lib/data";
-import Reveal from "./Reveal";
 
-const LAYOUT_SPAN: Record<string, number> = {
-  full: 4,
-  "three-quarter": 3,
-  half: 2,
-  quarter: 1,
+const LAYOUT_TO_SPAN: Record<string, string> = {
+  full: "tile-12",
+  "three-quarter": "tile-8",
+  half: "tile-6",
+  quarter: "tile-4",
 };
 
 const FOCUS_POSITION: Record<string, string> = {
-  hero: "50% 15%",
-  dashboard: "50% 25%",
+  hero: "50% 18%",
+  dashboard: "50% 20%",
   phone: "50% 50%",
   center: "50% 50%",
   top: "50% 0%",
 };
 
-const PRIORITY_GRADIENT: Record<string, string> = {
-  flagship: "60%",
-  featured: "50%",
-  standard: "40%",
-  experiment: "33%",
+const NAME_SIZE: Record<string, string> = {
+  flagship: "text-[2rem] md:text-[3rem] lg:text-[3.5rem]",
+  featured: "text-[1.75rem] md:text-[2.5rem]",
+  standard: "text-[1.4rem] md:text-[1.85rem]",
+  experiment: "text-[1.25rem] md:text-[1.6rem]",
 };
 
-const PRIORITY_TITLE: Record<string, string> = {
-  flagship: "text-xl md:text-2xl",
-  featured: "text-lg md:text-xl",
-  standard: "text-base md:text-lg",
-  experiment: "text-sm md:text-base",
-};
-
-function packSpans(list: { layout: string; thumbnail?: string }[]): number[] {
-  const spans = list.map(p => LAYOUT_SPAN[p.layout]);
-  const total = spans.reduce((a, b) => a + b, 0);
-  const remainder = total % 4;
-  if (remainder === 0) return spans;
-
-  const gap = 4 - remainder;
-  const result = [...spans];
-  let remaining = gap;
-
-  for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
-    if (!list[i].thumbnail) continue;
-    const canAdd = Math.min(remaining, 4 - result[i]);
-    result[i] += canAdd;
-    remaining -= canAdd;
-  }
-
-  for (let i = result.length - 1; i >= 0 && remaining > 0; i--) {
-    const canAdd = Math.min(remaining, 4 - result[i]);
-    result[i] += canAdd;
-    remaining -= canAdd;
-  }
-
-  return result;
+function getSpanClass(layout: string, index: number): string {
+  // Make the layout feel intentional across the 12-col grid.
+  const p = projects[index];
+  if (p.slug === "stemsync") return "tile-7";
+  if (p.slug === "ilmie") return "tile-5";
+  if (p.slug === "notakpmb") return "tile-4";
+  if (p.slug === "sari") return "tile-4";
+  if (p.slug === "jumpa") return "tile-4";
+  return LAYOUT_TO_SPAN[layout] || "tile-6";
 }
 
 export default function Projects() {
-  const spans = packSpans(projects);
-
   return (
-    <section id="projects" className="py-24 md:py-32 bg-white scroll-mt-24 projects-section">
-      <div className="px-6 md:px-12 lg:px-16">
-        <div className="max-w-6xl mx-auto">
-          <Reveal>
-            <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3">
-              Shipped and running
-            </h2>
-            <p className="text-sm text-muted mb-12 md:mb-16">
-              {projects.length} projects
+    <section id="work" className="bg-ink text-paper px-6 md:px-10 lg:px-16 py-20 md:py-28 lg:py-32">
+      <div className="mx-auto max-w-[1600px]">
+        {/* Header */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-end mb-12 md:mb-16">
+          <div className="md:col-span-8 scroll-reveal">
+            <p className="text-[0.6875rem] tracking-[0.22em] uppercase text-[#A0A0A0] mb-6 flex items-center gap-4">
+              <span className="inline-block h-[1px] w-8 bg-lime shrink-0" />
+              Selected projects
             </p>
-          </Reveal>
+            <h2 className="font-display text-[clamp(3.2rem,10vw,9rem)] leading-[0.88] tracking-[-0.01em] uppercase">
+              The work
+            </h2>
+          </div>
+          <div className="md:col-span-4 md:text-right scroll-reveal">
+            <p className="text-[0.9375rem] leading-[1.75] text-[#B8B8B3] max-w-sm md:ml-auto">
+              A collection of things I&apos;ve designed, built, and shipped across web, mobile, and desktop.
+            </p>
+            <p className="mt-5 text-[0.6875rem] tracking-[0.2em] uppercase text-[#777]">
+              {projects.length} projects so far
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="px-6 md:px-12 lg:px-16">
-        <div className="project-tiles gap-px">
-          {projects.map((p, i) => (
-            <Tile key={p.slug} p={p} span={spans[i]} index={i} />
-          ))}
+      {/* Grid */}
+      <div className="mx-auto max-w-[1600px] scroll-clip">
+        <div className="project-grid">
+          {projects.map((p, i) => {
+            const spanClass = getSpanClass(p.layout, i);
+            const href = p.link || p.github;
+            const hasImage = !!p.thumbnail;
+            const focusPos = FOCUS_POSITION[p.imageFocus] ?? "50% 50%";
+            const nameSize = NAME_SIZE[p.priority] ?? "text-[1.5rem] md:text-[2rem]";
+            const ctaLabel = p.link ? "Visit site" : p.github ? "View source" : null;
+
+            const inner = (
+              <>
+                {hasImage ? (
+                  <img
+                    src={p.thumbnail}
+                    alt={`${p.name} project screenshot`}
+                    className="tile-image"
+                    style={{ objectPosition: focusPos }}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    className="tile-fallback"
+                    style={{ backgroundColor: p.accentColor }}
+                  >
+                    <div className="tile-fallback-pattern" />
+                    <div className="tile-fallback-mark">
+                      {p.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  </div>
+                )}
+
+                <div className="tile-overlay" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent pointer-events-none" />
+
+
+                <div className="tile-content">
+                  <div className="tile-meta">
+                    <span className="tile-meta-line" />
+                    <span>{p.year}</span>
+                    <span className="text-white/30">/</span>
+                    <span>{p.stack[0]}</span>
+                  </div>
+                  <h3 className={`tile-name font-display uppercase ${nameSize}`}>
+                    {p.name}
+                  </h3>
+                  <p className="tile-punchline">{p.punchline}</p>
+                  {ctaLabel && (
+                    <span className="tile-cta">
+                      <span className="tile-cta-line" />
+                      {ctaLabel}
+                    </span>
+                  )}
+                </div>
+              </>
+            );
+
+            const className = `project-tile group ${spanClass}`;
+
+            if (href) {
+              return (
+                <a
+                  key={p.slug}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={className}
+                  aria-label={`Open ${p.name}`}
+                >
+                  {inner}
+                </a>
+              );
+            }
+
+            return (
+              <div key={p.slug} className={className}>
+                {inner}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
-  );
-}
-
-function Tile({ p, span, index }: { p: typeof projects[number]; span: number; index: number }) {
-  const hasImage = !!p.thumbnail;
-  const focusPos = FOCUS_POSITION[p.imageFocus] ?? "50% 50%";
-
-  return (
-    <a
-      href={p.link ?? p.github ?? "#"}
-      target={p.link || p.github ? "_blank" : undefined}
-      rel="noopener noreferrer"
-      className="group relative block overflow-hidden no-underline"
-      style={{
-        "--span": span,
-        "--accent": p.accentColor,
-        "--tile-index": index,
-      } as React.CSSProperties}
-    >
-      <div className="w-full h-full">
-        {hasImage ? (
-          <img
-            src={p.thumbnail}
-            alt={p.name}
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-[1.03]"
-            style={{ objectPosition: focusPos }}
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full" style={{ backgroundColor: p.accentColor }} />
-        )}
-      </div>
-
-      <div
-        className="tile-gradient absolute inset-x-0 bottom-0 pointer-events-none z-[1]"
-        style={{ height: PRIORITY_GRADIENT[p.priority] }}
-      />
-
-      <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 lg:p-6 pointer-events-none z-10">
-        <h3 className={`${PRIORITY_TITLE[p.priority]} font-bold text-white leading-tight`}>
-          {p.name}
-        </h3>
-        <p className="text-[0.8125rem] text-white/70 leading-relaxed mt-1 max-w-md line-clamp-2">
-          {p.punchline}
-        </p>
-        <span className="tile-link text-xs font-medium pointer-events-auto mt-2 block">
-          {p.link ? "View Project →" : p.github ? "Source →" : ""}
-        </span>
-      </div>
-    </a>
   );
 }
