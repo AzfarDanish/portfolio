@@ -1,77 +1,103 @@
 import Image from "next/image";
-import MobileMenu from "./MobileMenu";
-
-const navLinks = [
-  { label: "Work", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
-];
+import { profile } from "@/lib/data";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col bg-white pt-20">
-      <header className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-5 px-6 md:px-12 lg:px-16 bg-white">
-        <div className="flex items-center justify-between max-w-6xl mx-auto">
-          <a href="#" className="text-sm font-bold tracking-tight text-ink shrink-0">
-            AZFAR DANISH
-          </a>
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="text-xs tracking-wide text-muted hover:text-ink transition-colors font-medium">
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <a href="#contact" className="text-xs font-bold text-white bg-blue px-5 py-2.5 hover:bg-navy transition-colors hidden md:inline-block shadow-sm">
-            Get a website
-          </a>
-          <div className="md:hidden flex items-center">
-            <MobileMenu />
-          </div>
-        </div>
-      </header>
+    <section
+      id="top"
+      className="relative min-h-[100svh] bg-ink text-paper overflow-hidden flex flex-col"
+    >
+      {/* Top spacer for fixed header */}
+      <div className="h-[72px] shrink-0" />
 
-      <div className="flex-1 flex flex-col md:flex-row items-center max-w-6xl mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-0">
-        <div className="flex-1 z-10">
-          <h1 className="text-5xl md:text-7xl font-bold leading-[0.95] text-ink mb-6 max-w-lg">
-            I make websites that pay for themselves.
-          </h1>
-          <p className="text-base text-muted leading-relaxed mb-8 max-w-md">
-            9 projects shipped. Every site built with Next.js and TypeScript.
-            Fast, conversion-focused, built for Malaysian businesses.
-          </p>
-          <div className="flex gap-4">
-            <a href="#contact" className="inline-flex items-center gap-2 bg-ink text-white px-7 py-3.5 text-sm font-bold hover:bg-blue transition-colors shadow-sm">
-              Get your website
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            <a href="#projects" className="text-xs text-muted hover:text-ink transition-colors self-center">
-              See work →
-            </a>
+      <div className="flex-1 flex flex-col justify-end px-6 md:px-10 lg:px-16 pb-8 md:pb-10 pt-6 md:pt-10">
+        <div className="mx-auto w-full max-w-[1600px]">
+          {/* Role line above name */}
+          <div className="hero-meta mb-5 md:mb-7 flex items-center gap-4">
+            <span className="inline-block h-[1px] w-8 bg-lime shrink-0" />
+            <p className="text-[0.6875rem] md:text-xs tracking-[0.22em] uppercase text-[#B8B8B3]">
+              Software Builder
+              <span className="mx-3 text-[#555]">/</span>
+              Malaysia
+            </p>
           </div>
-        </div>
 
-        <div className="md:w-[40%] mt-10 md:mt-0 relative">
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none" />
-          <Image
-            src="/hero_image.png"
-            alt="Azfar"
-            width={1448}
-            height={1086}
-            className="w-full h-auto relative z-10"
-            priority
-          />
+          {/* The name */}
+          <div className="relative">
+            <h1 className="font-display uppercase leading-[0.86] tracking-[-0.01em] text-[clamp(4.2rem,15.5vw,16rem)]">
+              <span className="block overflow-hidden">
+                <span className="hero-line hero-line-delay-1">Azfar</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="hero-line hero-line-delay-2 text-lime">Danish</span>
+              </span>
+            </h1>
+          </div>
+
+          {/* Bottom row */}
+          <div className="mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-end">
+            <div className="md:col-span-5 lg:col-span-4 hero-meta hero-meta-delay">
+              <p className="text-[0.9375rem] md:text-base leading-[1.75] text-[#CFCFC9] max-w-sm">
+                {profile.tagline}
+              </p>
+              <div className="mt-8 flex items-center gap-6">
+                <a
+                  href="#work"
+                  className="group inline-flex items-center gap-3 text-[0.6875rem] tracking-[0.2em] uppercase text-paper"
+                >
+                  <span className="inline-block h-[1px] w-8 bg-[#888] transition-all duration-300 group-hover:w-12 group-hover:bg-lime" />
+                  <span className="group-hover:text-lime transition-colors duration-300">
+                    See the work
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div className="md:col-span-3 lg:col-span-3 md:col-start-7 lg:col-start-8 hero-meta hero-meta-delay-2">
+              <div className="flex items-end gap-6 md:gap-8">
+                <div className="hidden md:block">
+                  <p className="text-[0.6875rem] tracking-[0.18em] uppercase text-[#777] mb-2">
+                    Based in
+                  </p>
+                  <p className="text-sm text-[#D5D5CF]">Penang, Malaysia</p>
+                </div>
+                <div className="hidden md:block">
+                  <p className="text-[0.6875rem] tracking-[0.18em] uppercase text-[#777] mb-2">
+                    Focus
+                  </p>
+                  <p className="text-sm text-[#D5D5CF]">Web / Mobile / Desktop</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="md:col-span-3 lg:col-span-2 md:col-start-10 lg:col-start-11 hero-meta hero-meta-delay-2">
+              <div className="relative w-full aspect-[4/5] max-w-[260px] md:max-w-none ml-auto overflow-hidden bg-[#1a1a1a]">
+                <Image
+                  src="/hero_image.png"
+                  alt="Portrait of Azfar Danish"
+                  fill
+                  sizes="(max-width: 768px) 260px, 20vw"
+                  className="hero-photo object-cover object-top grayscale contrast-[1.05]"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/40 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-        <span className="text-[10px] text-muted tracking-widest uppercase">Scroll</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M4 6l4 4 4-4" stroke="#6b6b6b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+      {/* Bottom bar */}
+      <div className="px-6 md:px-10 lg:px-16 pb-6 md:pb-8">
+        <div className="mx-auto w-full max-w-[1600px] flex items-end justify-between gap-4 border-t border-[#2A2A2A] pt-5">
+          <p className="text-[0.625rem] tracking-[0.2em] uppercase text-[#777]">
+            Portfolio / 2026
+          </p>
+          <div className="flex items-center gap-3 text-[#777]">
+            <span className="text-[0.625rem] tracking-[0.2em] uppercase">Scroll</span>
+            <span className="scroll-cue-line inline-block w-[1px] h-8 bg-[#555] origin-top" />
+          </div>
+        </div>
       </div>
     </section>
   );

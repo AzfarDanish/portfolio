@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import "@fontsource/anton";
+import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Azfar — Build modern websites for Malaysian businesses",
+  title: "Azfar Danish — Software Builder",
   description:
-    "I build fast, modern websites for Malaysian businesses. Next.js, TypeScript, Tailwind CSS. 9 projects shipped. Available for freelance.",
+    "Azfar Danish is a software builder based in Malaysia. He makes products across web, mobile, and macOS.",
   openGraph: {
-    title: "Azfar — Build modern websites for Malaysian businesses",
+    title: "Azfar Danish — Software Builder",
     description:
-      "Fast, modern websites built with Next.js and TypeScript. Malaysian-based. 9 projects shipped.",
+      "Software builder based in Malaysia. Projects across web, mobile, desktop, and AI.",
     type: "website",
   },
 };

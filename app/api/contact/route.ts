@@ -96,7 +96,7 @@ function buildMailOptions(data: ContactFormData, ip: string, userAgent: string) 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Portfolio Contact</title>
 </head>
-<body style="margin:0;padding:32px 16px;background:#f7f6f2;font-family:'JetBrains Mono',monospace,sans-serif">
+<body style="margin:0;padding:32px 16px;background:#f5f5f5;font-family:'JetBrains Mono',monospace,sans-serif">
   <div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e2e2">
 
     <!-- Header -->
@@ -135,7 +135,7 @@ function buildMailOptions(data: ContactFormData, ip: string, userAgent: string) 
     </div>
 
     <!-- Footer meta -->
-    <div style="padding:16px 32px;background:#f7f6f2">
+    <div style="padding:16px 32px;background:#f5f5f5">
       <p style="margin:0;font-size:11px;color:#6b6b6b;line-height:1.8">
         IP: ${ip}<br>
         UA: ${userAgent}<br>

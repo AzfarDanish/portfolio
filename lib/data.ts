@@ -1,12 +1,15 @@
 export const profile = {
-  name: "Azfar",
-  title: "Web Developer & Builder",
+  name: "Azfar Danish",
+  shortName: "Azfar",
+  title: "Software Builder",
   location: "Malaysia",
-  tagline: "I build fast, modern websites for Malaysian businesses.",
+  tagline: "I build products across web, mobile, and desktop.",
+  intro:
+    "I'm a software builder based in Malaysia. I like turning ideas into things people can actually use — from campus platforms and developer tools to native macOS apps.",
   bio: [
-    "I build websites that convert visitors into customers for Malaysian businesses. Fast, modern, built with Next.js and TypeScript.",
-    "My work spans full-stack web development, native macOS apps in Swift, and practical AI systems for real Southeast Asian problems.",
-    "I deliver on time and on budget. Every project has a fixed timeline, clear milestones, and zero guesswork.",
+    "I'm Azfar, a software builder based in Malaysia. I make products across web, mobile, and macOS.",
+    "My work ranges from campus platforms and developer tools to native apps built with Swift and AI-powered experiments.",
+    "I care about clean craft, thoughtful details, and shipping work that holds up.",
   ],
   links: {
     github: "https://github.com/AzfarDanish",
@@ -15,81 +18,28 @@ export const profile = {
   },
 };
 
-export const services: {
-  title: string;
-  description: string;
-  items: string[];
-  startingFrom: string;
-}[] = [
-  {
-    title: "Custom Website",
-    description:
-      "A full website built from scratch with Next.js, TypeScript, and Tailwind CSS. Fast, responsive, designed to match your brand and convert visitors.",
-    items: [
-      "Landing pages & business sites",
-      "Portfolio & personal brands",
-      "Interactive web apps",
-      "SEO-optimised out of the box",
-      "Mobile-first responsive design",
-    ],
-    startingFrom: "RM 1,500",
-  },
-  {
-    title: "Website Redesign",
-    description:
-      "Your existing site rebuilt with modern tech. Better performance, better design, better conversion.",
-    items: [
-      "Performance audit & fix",
-      "Modern UI refresh",
-      "Mobile responsiveness",
-      "Load time optimisation",
-      "CMS integration if needed",
-    ],
-    startingFrom: "RM 1,000",
-  },
-  {
-    title: "Web App or Tool",
-    description:
-      "A dashboard, booking system, AI-powered tool, or internal platform. Complex projects built clean.",
-    items: [
-      "Full-stack Next.js applications",
-      "Database & backend (Supabase/PostgreSQL)",
-      "Authentication & user management",
-      "AI/ML integration",
-      "API development",
-    ],
-    startingFrom: "RM 2,000",
-  },
-];
 
-export const caseStudy = {
-  quote:
-    "Azfar built our company's service booking platform from scratch. Load time dropped from 6s to 1.2s after the rebuild. We're processing 200+ bookings per month through the site — triple what our old WordPress setup handled.",
-  author: "Aiman H.",
-  role: "Service Business Owner, KL",
-  metric: "200+ bookings/mo · 5x faster load · 3x more bookings",
-};
 
 export const skills: { category: string; items: string[]; note?: string }[] = [
   {
-    category: "Frontend",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "JavaScript", "HTML", "CSS"],
-    note: "What I build your site with",
+    category: "Web",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"],
+    note: "Interfaces and full-stack products",
   },
   {
-    category: "Backend & Data",
-    items: ["Node.js", "PostgreSQL", "Supabase", "REST APIs"],
-    note: "Auth, databases, server logic",
+    category: "Mobile & Desktop",
+    items: ["React Native", "Expo", "Swift", "SwiftUI", "AppKit"],
+    note: "Apps beyond the browser",
   },
   {
-    category: "Mobile",
-    items: ["React Native", "Expo", "Swift", "SwiftUI"],
-    note: "Native and cross-platform apps",
+    category: "Data & Backend",
+    items: ["PostgreSQL", "Supabase", "REST APIs"],
+    note: "The layer that keeps things running",
   },
   {
     category: "AI & Tools",
-    items: ["Python", "OpenAI API", "Git", "Vercel", "Figma", "VS Code"],
-    note: "Smart features, deployment",
+    items: ["Python", "OpenAI API", "Vision", "Git", "Vercel", "Figma"],
+    note: "From experiments to shipped features",
   },
 ];
 
@@ -154,9 +104,9 @@ export const projects: {
   {
     slug: "stemsync",
     name: "STEMSync",
-    punchline: "Lab resource booking system with real-time conflict detection.",
+    punchline: "Lab resource booking system with live conflict detection.",
     description:
-      "Full-stack web app for managing university lab resources. Interactive week-view calendar, admin dashboard with analytics charts, role-based access, real-time Supabase updates.",
+      "Full-stack web app for managing university lab resources. Interactive week-view calendar, admin dashboard with analytics charts, role-based access, live Supabase updates.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "ApexCharts"],
     priority: "featured",
     layout: "three-quarter",

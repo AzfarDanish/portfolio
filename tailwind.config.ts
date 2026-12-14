@@ -7,52 +7,59 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    fontSize: {
-      xs: ["0.8125rem", { lineHeight: "1rem" }],
-      sm: ["0.9375rem", { lineHeight: "1.25rem" }],
-      base: ["1.0625rem", { lineHeight: "1.5rem" }],
-      lg: ["1.1875rem", { lineHeight: "1.75rem" }],
-      xl: ["1.375rem", { lineHeight: "1.75rem" }],
-      "2xl": ["1.625rem", { lineHeight: "2rem" }],
-      "3xl": ["2rem", { lineHeight: "2.25rem" }],
-      "4xl": ["2.4375rem", { lineHeight: "2.5rem" }],
-      "5xl": ["3.25rem", { lineHeight: "1" }],
-      "6xl": ["4rem", { lineHeight: "1" }],
-      "7xl": ["5rem", { lineHeight: "1" }],
-    },
     extend: {
       fontFamily: {
-        sans: ["'DM Sans'", "sans-serif"],
+        sans: ["var(--font-space)", "system-ui", "sans-serif"],
+        display: ["var(--font-anton)", "Impact", "sans-serif"],
+        space: ["var(--font-space)", "system-ui", "sans-serif"],
       },
       colors: {
-        ink: "#0f0f0f",
+        ink: "#111111",
+        paper: "#F6F6F4",
+        lime: "#C6F135",
+        muted: "#6B6B6B",
+        "muted-light": "#A3A3A3",
+        line: "#D9D9D4",
+        "line-dark": "#2A2A2A",
+        // keep a few legacy names used nowhere after rewrite, harmless
         navy: "#0f172a",
         slate: "#1e293b",
         blue: "#2563eb",
-        emerald: "#059669",
-        amber: "#d97706",
-        coral: "#e11d48",
-        muted: "#6b6b6b",
-        border: "#e2e2e2",
       },
-      animation: {
-        "fade-up": "fadeUp 0.6s ease forwards",
-        "blink": "blink 1s step-end infinite",
-        "slide-up": "slideUp 0.4s ease forwards",
+      fontSize: {
+        "display-xl": ["clamp(4.5rem, 14vw, 14rem)", { lineHeight: "0.88", letterSpacing: "-0.01em" }],
+        "display-lg": ["clamp(3rem, 9vw, 9rem)", { lineHeight: "0.9", letterSpacing: "-0.01em" }],
+        "display-md": ["clamp(2.25rem, 5.5vw, 5.5rem)", { lineHeight: "0.95", letterSpacing: "-0.01em" }],
       },
       keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
         },
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
+        "marquee-reverse": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0%)" },
         },
-        slideUp: {
-          "0%": { opacity: "0", transform: "translateY(8px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        "rise-up": {
+          "0%": { transform: "translateY(110%)" },
+          "100%": { transform: "translateY(0%)" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "line-grow": {
+          "0%": { transform: "scaleY(0)" },
+          "100%": { transform: "scaleY(1)" },
+        },
+      },
+      animation: {
+        marquee: "marquee 28s linear infinite",
+        "marquee-slow": "marquee 45s linear infinite",
+        "marquee-reverse": "marquee-reverse 32s linear infinite",
+        "rise-up": "rise-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "fade-in": "fade-in 0.8s ease forwards",
+        "line-grow": "line-grow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards",
       },
     },
   },
